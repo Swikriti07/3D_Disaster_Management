@@ -2,33 +2,27 @@ using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    public Transform hinge;        // empty object placed at the hinge edge
-    public float openAngle = 90f;
-    public float speed = 100f;
-    public KeyCode interactKey = KeyCode.E;
+    public float openAngle = 90f;     // use -90 if it opens the wrong way
+    public float speed = 3f;
+    public bool isOpen = false;
 
-    private bool isOpen = false;
-    private bool playerNear = false;
-    private float currentAngle = 0f;
+    private Quaternion closedRot;
+    private Quaternion openRot;
+
+    void Start()
+    {
+        closedRot = transform.localRotation;
+        openRot = closedRot * Quaternion.Euler(0, openAngle, 0);
+    }
 
     void Update()
     {
-        if (playerNear && Input.GetKeyDown(interactKey))
-            isOpen = !isOpen;
-
-        float targetAngle = isOpen ? openAngle : 0f;
-        float newAngle = Mathf.MoveTowards(currentAngle, targetAngle, speed * Time.deltaTime);
-        transform.RotateAround(hinge.position, Vector3.up, newAngle - currentAngle);
-        currentAngle = newAngle;
+        Quaternion target = isOpen ? openRot : closedRot;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, target, Time.deltaTime * speed);
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnMouseDown()
     {
-        if (other.CompareTag("Player")) playerNear = true;
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player")) playerNear = false;
+        isOpen = !isOpen;   // click toggles open/close
     }
 }

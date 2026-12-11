@@ -39,16 +39,6 @@ namespace StarterAssets
         [Tooltip("The character uses its own gravity value. The engine default is -9.81f")]
         public float Gravity = -15.0f;
 
-[Header("Swimming Settings")]
-public float SwimSpeed = 2.5f;
-public float SwimSurfaceOffset = 1.2f;
-public float SwimVerticalStrength = 4f;
-public float SwimMaxVerticalSpeed = 2f;
-
-private bool IsSwimming = false;
-private float WaterSurfaceY;
-
-
         [Space(10)]
         [Tooltip("Time required to pass before being able to jump again. Set to 0f to instantly jump again")]
         public float JumpTimeout = 0.50f;
@@ -166,8 +156,8 @@ private float WaterSurfaceY;
         {
             _hasAnimator = TryGetComponent(out _animator);
 
-            GroundedCheck();
             JumpAndGravity();
+            GroundedCheck();
             Move();
         }
 
@@ -187,26 +177,13 @@ private float WaterSurfaceY;
 
         private void GroundedCheck()
         {
-            if (IsSwimming)
-            {
-                Grounded = false;
-            }
-            else
-            {
-                Vector3 spherePosition = new Vector3(
-                    transform.position.x,
-                    transform.position.y - GroundedOffset,
-                    transform.position.z
-                );
+            // set sphere position, with offset
+            Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset,
+                transform.position.z);
+            Grounded = Physics.CheckSphere(spherePosition, GroundedRadius, GroundLayers,
+                QueryTriggerInteraction.Ignore);
 
-                Grounded = Physics.CheckSphere(
-                    spherePosition,
-                    GroundedRadius,
-                    GroundLayers,
-                    QueryTriggerInteraction.Ignore
-                );
-            }
-
+            // update animator if using character
             if (_hasAnimator)
             {
                 _animator.SetBool(_animIDGrounded, Grounded);
@@ -237,9 +214,7 @@ private float WaterSurfaceY;
         private void Move()
         {
             // set target speed based on move speed, sprint speed and if sprint is pressed
-            float targetSpeed = IsSwimming
-    ? SwimSpeed
-    : (_input.sprint ? SprintSpeed : MoveSpeed);
+            float targetSpeed = _input.sprint ? SprintSpeed : MoveSpeed;
 
             // a simplistic acceleration and deceleration designed to be easy to remove, replace, or iterate upon
 
@@ -303,98 +278,75 @@ private float WaterSurfaceY;
                 _animator.SetFloat(_animIDMotionSpeed, inputMagnitude);
             }
         }
-        
 
-        
-private void JumpAndGravity()
-{
-    // Swimming mode
-    if (IsSwimming)
-    {
-        _input.jump = false;
-
-        // Keep the player near the water surface
-        float targetY = WaterSurfaceY - SwimSurfaceOffset;
-
-        float difference = targetY - transform.position.y;
-
-        _verticalVelocity = Mathf.Clamp(
-            difference * SwimVerticalStrength,
-            -SwimMaxVerticalSpeed,
-            SwimMaxVerticalSpeed
-        );
-
-        _jumpTimeoutDelta = JumpTimeout;
-        _fallTimeoutDelta = FallTimeout;
-
-        if (_hasAnimator)
+        private void JumpAndGravity()
         {
-            _animator.SetBool(_animIDJump, false);
-            _animator.SetBool(_animIDFreeFall, false);
-            _animator.SetBool(_animIDGrounded, false);
-        }
-
-        return;
-    }
-
-    // Normal land movement
-    if (Grounded)
-    {
-        _fallTimeoutDelta = FallTimeout;
-
-        if (_hasAnimator)
-        {
-            _animator.SetBool(_animIDJump, false);
-            _animator.SetBool(_animIDFreeFall, false);
-        }
-
-        if (_verticalVelocity < 0.0f)
-        {
-            _verticalVelocity = -2f;
-        }
-
-        if (_input.jump && _jumpTimeoutDelta <= 0.0f)
-        {
-            _verticalVelocity = Mathf.Sqrt(
-                JumpHeight * -2f * Gravity
-            );
-
-            if (_hasAnimator)
+            if (Grounded)
             {
-                _animator.SetBool(_animIDJump, true);
+                // reset the fall timeout timer
+                _fallTimeoutDelta = FallTimeout;
+
+                // update animator if using character
+                if (_hasAnimator)
+                {
+                    _animator.SetBool(_animIDJump, false);
+                    _animator.SetBool(_animIDFreeFall, false);
+                }
+
+                // stop our velocity dropping infinitely when grounded
+                if (_verticalVelocity < 0.0f)
+                {
+                    _verticalVelocity = -2f;
+                }
+
+                // Jump
+                if (_input.jump && _jumpTimeoutDelta <= 0.0f)
+                {
+                    // the square root of H * -2 * G = how much velocity needed to reach desired height
+                    _verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
+
+                    // update animator if using character
+                    if (_hasAnimator)
+                    {
+                        _animator.SetBool(_animIDJump, true);
+                    }
+                }
+
+                // jump timeout
+                if (_jumpTimeoutDelta >= 0.0f)
+                {
+                    _jumpTimeoutDelta -= Time.deltaTime;
+                }
+            }
+            else
+            {
+                // reset the jump timeout timer
+                _jumpTimeoutDelta = JumpTimeout;
+
+                // fall timeout
+                if (_fallTimeoutDelta >= 0.0f)
+                {
+                    _fallTimeoutDelta -= Time.deltaTime;
+                }
+                else
+                {
+                    // update animator if using character
+                    if (_hasAnimator)
+                    {
+                        _animator.SetBool(_animIDFreeFall, true);
+                    }
+                }
+
+                // if we are not grounded, do not jump
+                _input.jump = false;
+            }
+
+            // apply gravity over time if under terminal (multiply by delta time twice to linearly speed up over time)
+            if (_verticalVelocity < _terminalVelocity)
+            {
+                _verticalVelocity += Gravity * Time.deltaTime;
             }
         }
-
-        if (_jumpTimeoutDelta >= 0.0f)
-        {
-            _jumpTimeoutDelta -= Time.deltaTime;
-        }
-    }
-    else
-    {
-        _jumpTimeoutDelta = JumpTimeout;
-
-        if (_fallTimeoutDelta >= 0.0f)
-        {
-            _fallTimeoutDelta -= Time.deltaTime;
-        }
-        else
-        {
-            if (_hasAnimator)
-            {
-                _animator.SetBool(_animIDFreeFall, true);
-            }
-        }
-
-        _input.jump = false;
-    }
-
-    if (_verticalVelocity < _terminalVelocity)
-    {
-        _verticalVelocity += Gravity * Time.deltaTime;
-    }
-}
-
 
         private static float ClampAngle(float lfAngle, float lfMin, float lfMax)
         {
@@ -416,33 +368,6 @@ private void JumpAndGravity()
                 new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z),
                 GroundedRadius);
         }
-
-private void OnTriggerEnter(Collider other)
-{
-    if (other.CompareTag("Water"))
-    {
-        IsSwimming = true;
-
-        // The top of the trigger represents the water surface
-        WaterSurfaceY = other.bounds.max.y;
-
-        Debug.Log("Player entered water - Swimming ON");
-    }
-}
-
-private void OnTriggerExit(Collider other)
-{
-    if (other.CompareTag("Water"))
-    {
-        IsSwimming = false;
-
-        // Reset vertical velocity when leaving water
-        _verticalVelocity = -2f;
-
-        Debug.Log("Player exited water - Swimming OFF");
-    }
-}
-
 
         private void OnFootstep(AnimationEvent animationEvent)
         {
