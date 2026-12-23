@@ -1,0 +1,987 @@
+# Materials for public-library-interior.obj
+
+newmtl Paint_Yellow
+Kd 0.9412 0.851 0.6
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Wall_Core
+Kd 0.9451 0.9333 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Skirting
+Kd 0.9686 0.9647 0.949
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl Paint_Cream
+Kd 0.9373 0.8941 0.8
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Paint_Sage
+Kd 0.7647 0.8118 0.7137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Brick_Wall
+Kd 0.8627 0.7059 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-brick_plain.jpg
+map_Bump -bm 1 public-library-interior-brick_plain_normal.jpg
+
+newmtl Floor_Oak
+Kd 0.902 0.7647 0.6118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd public-library-interior-planks.jpg
+map_Bump -bm 1 public-library-interior-planks_normal.jpg
+
+newmtl Floor_Tile
+Kd 0.9255 0.9098 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+map_Kd public-library-interior-paving.jpg
+map_Bump -bm 1 public-library-interior-paving_normal.jpg
+
+newmtl Carpet_Beige
+Kd 0.7961 0.7373 0.6431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Carpet_Blue
+Kd 0.5569 0.651 0.749
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Carpet_Green
+Kd 0.6118 0.6902 0.5569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Frame_Black
+Kd 0.149 0.1608 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.4
+illum 2
+
+newmtl Glass_Pane
+Kd 0.8314 0.9098 0.9373
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 921.6
+Pr 0.04
+Pm 0
+d 0.22
+illum 2
+
+newmtl Sill_Stone
+Kd 0.8902 0.8706 0.8314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd public-library-interior-concrete.jpg
+map_Bump -bm 1 public-library-interior-concrete_normal.jpg
+
+newmtl Patio_Stone
+Kd 0.851 0.8235 0.7686
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd public-library-interior-paving.jpg
+map_Bump -bm 1 public-library-interior-paving_normal.jpg
+
+newmtl Street_Asphalt
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-asphalt.jpg
+map_Bump -bm 1 public-library-interior-asphalt_normal.jpg
+
+newmtl Pavement_Slab
+Kd 0.8392 0.8235 0.7922
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd public-library-interior-paving.jpg
+map_Bump -bm 1 public-library-interior-paving_normal.jpg
+
+newmtl Screen_Off
+Kd 0.0706 0.0784 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 722.5
+Pr 0.15
+Pm 0.3
+illum 2
+
+newmtl Render_Cream
+Kd 0.9373 0.902 0.8314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-concrete.jpg
+map_Bump -bm 1 public-library-interior-concrete_normal.jpg
+
+newmtl Brick_Pale
+Kd 0.949 0.902 0.8471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-brick_plain.jpg
+map_Bump -bm 1 public-library-interior-brick_plain_normal.jpg
+
+newmtl Render_White
+Kd 0.949 0.9412 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-concrete.jpg
+map_Bump -bm 1 public-library-interior-concrete_normal.jpg
+
+newmtl Leaf_Street
+Kd 0.4941 0.6588 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd public-library-interior-leaves.jpg
+map_Bump -bm 1 public-library-interior-leaves_normal.jpg
+
+newmtl Bark_Grey
+Kd 0.5412 0.4784 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd public-library-interior-pbark.jpg
+map_Bump -bm 1 public-library-interior-pbark_normal.jpg
+
+newmtl Paint_Navy
+Kd 0.2745 0.3373 0.4314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Handle_Steel
+Kd 0.7647 0.7804 0.7922
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0.9
+illum 2
+
+newmtl LB_Brass
+Kd 0.7216 0.5686 0.2471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 1
+illum 2
+
+newmtl LB_Oak
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+map_Kd public-library-interior-LB_oak.jpg
+map_Bump -bm 1 public-library-interior-LB_oak_normal.jpg
+
+newmtl LB_Walnut
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd public-library-interior-LB_walnut.jpg
+map_Bump -bm 1 public-library-interior-LB_walnut_normal.jpg
+
+newmtl LB_Paper
+Kd 0.9373 0.9098 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl LB_Book_Teal
+Kd 0.1647 0.4784 0.4784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Red
+Kd 0.6118 0.1647 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Paint_Black
+Kd 0.149 0.149 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl LB_Laminate_White
+Kd 0.9451 0.9412 0.9216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl LB_Plastic_Dark
+Kd 0.1647 0.1686 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl LB_Screen
+Kd 0.0627 0.0784 0.0941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.3
+illum 2
+
+newmtl LB_Plastic_Grey
+Kd 0.7255 0.7373 0.749
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl LB_Book_Black
+Kd 0.1373 0.1373 0.1451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Grey
+Kd 0.5412 0.5412 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Cream
+Kd 0.8863 0.8392 0.7216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Terracotta
+Kd 0.7529 0.4039 0.2431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl LB_Leaf
+Kd 0.2471 0.4784 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl FU_Aluminium
+Kd 0.7647 0.7765 0.7882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 462.4
+Pr 0.32
+Pm 1
+illum 2
+
+newmtl FU_Plastic_Black
+Kd 0.1216 0.1255 0.1373
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl FU_Rubber
+Kd 0.0863 0.0863 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl FU_Chrome
+Kd 0.851 0.8588 0.8706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 1
+illum 2
+
+newmtl FU_Fabric_Charcoal
+Kd 0.3333 0.3451 0.3686
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-FU_mesh.jpg
+map_Bump -bm 1 public-library-interior-FU_mesh_normal.jpg
+
+newmtl LB_Chrome
+Kd 0.8784 0.8902 0.902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 810
+Pr 0.1
+Pm 1
+illum 2
+
+newmtl LB_Paint_Navy
+Kd 0.1726 0.2353 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl LB_Steel_Grey
+Kd 0.6392 0.6588 0.6745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.35
+illum 2
+
+newmtl LB_Book_Navy
+Kd 0.1373 0.2039 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Green
+Kd 0.1843 0.3529 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Mustard
+Kd 0.7843 0.5882 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Gold
+Kd 0.7882 0.6353 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 1
+illum 2
+
+newmtl LB_Book_Brown
+Kd 0.4157 0.2667 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Book_Plum
+Kd 0.3529 0.1647 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Art_Yellow
+Kd 0.9412 0.7686 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Art_Orange
+Kd 0.8784 0.5059 0.2471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Art_Sky
+Kd 0.498 0.7137 0.8471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Rubber
+Kd 0.1137 0.1137 0.1216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl PL_Ceramic_White
+Kd 0.949 0.9412 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl PL_Soil
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd public-library-interior-PL_soil.jpg
+map_Bump -bm 1 public-library-interior-PL_soil_normal.jpg
+
+newmtl PL_Bark
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd public-library-interior-PL_bark.jpg
+map_Bump -bm 1 public-library-interior-PL_bark_normal.jpg
+
+newmtl PL_Fig_Leaf
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+map_Kd public-library-interior-PL_fig.png
+map_d public-library-interior-PL_fig.png
+
+newmtl LB_Lamp_Green
+Kd 0.1216 0.4157 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 0
+illum 2
+
+newmtl LB_Lamp_Inside
+Kd 0.949 0.9294 0.8471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+Ke 1 0.9569 0.8157
+illum 2
+
+newmtl Wood_Dark
+Kd 0.4157 0.298 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd public-library-interior-planks.jpg
+map_Bump -bm 1 public-library-interior-planks_normal.jpg
+
+newmtl Plinth
+Kd 0.6157 0.5961 0.5608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd public-library-interior-concrete.jpg
+map_Bump -bm 1 public-library-interior-concrete_normal.jpg
+
+newmtl Unit_Oak
+Kd 0.7843 0.6275 0.4549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd public-library-interior-planks.jpg
+map_Bump -bm 1 public-library-interior-planks_normal.jpg
+
+newmtl Book_Red
+Kd 0.6588 0.2784 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Book_Blue
+Kd 0.2471 0.3726 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Book_Green
+Kd 0.3098 0.4588 0.3255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Book_Cream
+Kd 0.898 0.8627 0.7765
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Book_Black
+Kd 0.1686 0.1726 0.1843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl LB_Leather_Green
+Kd 0.1804 0.2902 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl LB_Felt_Grey
+Kd 0.4824 0.498 0.5177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl LB_Paint_White
+Kd 0.9255 0.9216 0.902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Steel_Brushed
+Kd 0.7255 0.7451 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.85
+illum 2
+
+newmtl Tub_Blue
+Kd 0.3098 0.498 0.7137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl PL_Ceramic_Grey
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd public-library-interior-PL_concrete.jpg
+map_Bump -bm 1 public-library-interior-PL_concrete_normal.jpg
+
+newmtl PL_Snake_Leaf
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd public-library-interior-PL_snake.png
+map_d public-library-interior-PL_snake.png
+
+newmtl Rug_Kids
+Kd 0.4863 0.7177 0.7882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Rug_Spot
+Kd 0.9412 0.7608 0.298
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl LB_Paint_Sage
+Kd 0.5608 0.6314 0.5177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl KR_White_Paint
+Kd 0.949 0.9451 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 336.4
+Pr 0.42
+Pm 0
+illum 2
+
+newmtl KR_Birch
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+map_Kd public-library-interior-KR_birch.jpg
+map_Bump -bm 1 public-library-interior-KR_birch_normal.jpg
+
+newmtl KR_Pastel_Mint
+Kd 0.6196 0.8471 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl KR_Pastel_Pink
+Kd 0.949 0.651 0.7373
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl KR_Canvas
+Kd 0.9255 0.902 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl KR_Rope
+Kd 0.8471 0.7843 0.6431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl KR_Pastel_Yellow
+Kd 0.9647 0.8431 0.4941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl KR_Pastel_Blue
+Kd 0.6118 0.7765 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl KR_Duvet_Grey
+Kd 0.7216 0.7294 0.7451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl KR_Fabric_Mustard
+Kd 0.8314 0.6431 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl KR_Plastic_Red
+Kd 0.8863 0.2039 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl KR_Plastic_Yellow
+Kd 0.9569 0.7686 0.1412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl KR_Plastic_Blue
+Kd 0.1647 0.4784 0.8471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl KR_Plastic_Green
+Kd 0.2196 0.6902 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl KR_Steel
+Kd 0.7686 0.7804 0.7961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 1
+illum 2
+
+newmtl KR_Plastic_Purple
+Kd 0.5412 0.3216 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Frame_White
+Kd 0.9647 0.9608 0.9451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Art_Ochre
+Kd 0.8275 0.6039 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Art_Rose
+Kd 0.8471 0.5412 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Art_Sky
+Kd 0.6627 0.7882 0.8745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Art_Paper
+Kd 0.9529 0.9373 0.902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
