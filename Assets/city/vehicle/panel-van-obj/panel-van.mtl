@@ -1,0 +1,579 @@
+# Materials for panel-van.obj
+
+newmtl Paint_White
+Kd 0.8392 0.851 0.8549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 336.4
+Pr 0.42
+Pm 0
+illum 2
+
+newmtl Gap
+Kd 0.0235 0.0235 0.0275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Under
+Kd 0.1373 0.1412 0.1529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Seal
+Kd 0.0431 0.0431 0.0471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Plastic
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 144.4
+Pr 0.62
+Pm 0
+illum 2
+map_Kd panel-van-plastic.jpg
+map_Bump -bm 1 panel-van-plastic_normal.jpg
+
+newmtl Piano
+Kd 0.0314 0.0353 0.0392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.1
+illum 2
+
+newmtl Rubber
+Kd 0.0784 0.0784 0.0824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Wiper
+Kd 0.0627 0.0667 0.0706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.0588 0.0824 0.098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 960.4
+Pr 0.02
+Pm 0.1
+d 0.44
+illum 2
+
+newmtl Glass_Clear
+Kd 0.7882 0.8392 0.8549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0
+d 0.22
+illum 2
+
+newmtl Frit
+Kd 0.0196 0.0235 0.0235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Chrome
+Kd 0.8902 0.902 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 864.9
+Pr 0.07
+Pm 1
+illum 2
+
+newmtl Alu
+Kd 0.7059 0.7216 0.7373
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 409.6
+Pr 0.36
+Pm 1
+illum 2
+
+newmtl Steel
+Kd 0.4902 0.5059 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Exhaust
+Kd 0.4902 0.4706 0.4471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Chassis
+Kd 0.1098 0.1137 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.4
+illum 2
+
+newmtl Damper
+Kd 0.2314 0.2431 0.2588
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Lens
+Kd 0.9333 0.9569 0.9804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0
+d 0.16
+illum 2
+
+newmtl Lamp_Black
+Kd 0.051 0.0588 0.0667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 608.4
+Pr 0.22
+Pm 0.4
+illum 2
+
+newmtl Lamp_Wall
+Kd 0.1059 0.1177 0.1294
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0.4
+illum 2
+
+newmtl Lamp_Chrome
+Kd 0.7882 0.8078 0.8275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 1
+illum 2
+
+newmtl Lamp_Red
+Kd 0.7608 0.051 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 0
+Ke 0.2902 0 0
+illum 2
+
+newmtl Lamp_Amber
+Kd 0.851 0.4706 0.0392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 705.6
+Pr 0.16
+Pm 0
+Ke 0.2902 0.1333 0
+illum 2
+
+newmtl Lens_Dim
+Kd 0.8745 0.902 0.9333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.4
+illum 2
+
+newmtl Projector
+Kd 0.6627 0.7529 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 960.4
+Pr 0.02
+Pm 0.55
+illum 2
+
+newmtl Reflector
+Kd 0.6039 0.0588 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Plate
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd panel-van-plates.jpg
+
+newmtl Plate_Back
+Kd 0.5451 0.5569 0.5726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.8
+illum 2
+
+newmtl Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd panel-van-trim.jpg
+map_Bump -bm 1 panel-van-trim_normal.jpg
+
+newmtl Headliner
+Kd 0.6471 0.6392 0.6118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Seat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd panel-van-leather.jpg
+map_Bump -bm 1 panel-van-leather_normal.jpg
+
+newmtl Seat_Insert
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd panel-van-perf.jpg
+map_Bump -bm 1 panel-van-perf_normal.jpg
+
+newmtl Screens
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 0
+Ke 1 1 1
+illum 2
+map_Kd panel-van-screens.jpg
+map_Ke panel-van-screens.jpg
+
+newmtl Screen_Edge
+Kd 0.0196 0.0235 0.0275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 722.5
+Pr 0.15
+Pm 0
+illum 2
+
+newmtl Belt_Red
+Kd 0.6118 0.0627 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Pedal
+Kd 0.6039 0.6196 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.9
+illum 2
+
+newmtl Axle
+Kd 0.1373 0.1451 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0.5
+illum 2
+
+newmtl Grille
+Kd 0.0745 0.0784 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl Labels
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd panel-van-labels.png
+map_d panel-van-labels.png
+
+newmtl Lining
+Kd 0.7255 0.7412 0.7451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Lining_Grey
+Kd 0.5255 0.549 0.5647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Lining_Dark
+Kd 0.2314 0.251 0.2745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Trim_Dark
+Kd 0.1647 0.1726 0.1843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Floor
+Kd 0.1765 0.1882 0.2
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Ply
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd panel-van-ply.jpg
+map_Bump -bm 1 panel-van-ply_normal.jpg
+
+newmtl Carton
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd panel-van-card.jpg
+map_Bump -bm 1 panel-van-card_normal.jpg
+
+newmtl Tape
+Kd 0.7882 0.6471 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Crate
+Kd 0.1843 0.4196 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Grab
+Kd 0.1137 0.1216 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Handle_Cup
+Kd 0.051 0.0588 0.0706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Mirror
+Kd 0.7647 0.8 0.8235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 1
+illum 2
+
+newmtl Mirror_Case
+Kd 0.0824 0.0902 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Alloy_Dark
+Kd 0.2039 0.2157 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0.8
+illum 2
+
+newmtl Cap
+Kd 0.1059 0.1137 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0.5
+illum 2
+
+newmtl Disc
+Kd 0.4353 0.4471 0.4628
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Disc_Hat
+Kd 0.2941 0.3059 0.3216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.9
+illum 2
+
+newmtl Dark
+Kd 0.0667 0.0745 0.0824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Tyre
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 6.4
+Pr 0.92
+Pm 0
+illum 2
+map_Kd panel-van-rubber.jpg
+map_Bump -bm 1 panel-van-rubber_normal.jpg
+
+newmtl Tread_Car
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 4.9
+Pr 0.93
+Pm 0
+illum 2
+map_Kd panel-van-treadRoad.jpg
+map_Bump -bm 1 panel-van-treadRoad_normal.jpg
+
+newmtl Sidewall
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd panel-van-side.jpg
+map_Bump -bm 1 panel-van-side_normal.jpg
+
+newmtl Rim
+Kd 0.6196 0.6392 0.6549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.75
+illum 2
