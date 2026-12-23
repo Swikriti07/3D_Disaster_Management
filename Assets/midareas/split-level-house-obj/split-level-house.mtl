@@ -1,0 +1,159 @@
+# Materials for split-level-house.obj
+
+newmtl Brick_Tan
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd split-level-house-brickTan.jpg
+map_Bump -bm 1 split-level-house-brickTan_normal.jpg
+
+newmtl Shingles
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd split-level-house-shingles.jpg
+map_Bump -bm 1 split-level-house-shingles_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd split-level-house-concrete.jpg
+map_Bump -bm 1 split-level-house-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd split-level-house-stoneTrim.jpg
+map_Bump -bm 1 split-level-house-stoneTrim_normal.jpg
+
+newmtl Trim
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Fascia
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Soffit
+Kd 0.8941 0.8784 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Door_Blue
+Kd 0.1333 0.2196 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Garage
+Kd 0.9451 0.9373 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Gutter
+Kd 0.9098 0.902 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.2
+illum 2
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Plant
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd split-level-house-plant.jpg
+map_Bump -bm 1 split-level-house-plant_normal.jpg
+
+newmtl Flue
+Kd 0.6392 0.3373 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Siding_Grey
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd split-level-house-sidingGrey.jpg
+map_Bump -bm 1 split-level-house-sidingGrey_normal.jpg
+
+newmtl Asphalt_Drive
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd split-level-house-driveway.jpg
+map_Bump -bm 1 split-level-house-driveway_normal.jpg

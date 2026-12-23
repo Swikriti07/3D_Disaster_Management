@@ -1,0 +1,72 @@
+# Materials for dovecote.obj
+
+newmtl Stone
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd dovecote-masonry.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd dovecote-ashlar.jpg
+
+newmtl Timber
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd dovecote-oak.jpg
+map_Bump -bm 1 dovecote-oak_normal.jpg
+
+newmtl Door_Wood
+Kd 0.6588 0.502 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd dovecote-boards.jpg
+map_Bump -bm 1 dovecote-boards_normal.jpg
+
+newmtl Tile_Red
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd dovecote-tiles.jpg
+map_Bump -bm 1 dovecote-tiles_normal.jpg
+
+newmtl Iron
+Kd 0.1804 0.1804 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.8
+illum 2
+
+newmtl Window_Dark
+Kd 0.0863 0.0941 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2

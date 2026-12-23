@@ -1,0 +1,116 @@
+# Materials for cantilever-villa.obj
+
+newmtl Stone_Wall
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd cantilever-villa-stoneWall.jpg
+map_Bump -bm 1 cantilever-villa-stoneWall_normal.jpg
+
+newmtl Roof_Flat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd cantilever-villa-roofFlat.jpg
+map_Bump -bm 1 cantilever-villa-roofFlat_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd cantilever-villa-concrete.jpg
+map_Bump -bm 1 cantilever-villa-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd cantilever-villa-stoneTrim.jpg
+map_Bump -bm 1 cantilever-villa-stoneTrim_normal.jpg
+
+newmtl Frame_Black
+Kd 0.1373 0.1412 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.4
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Door_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd cantilever-villa-doorWood.jpg
+map_Bump -bm 1 cantilever-villa-doorWood_normal.jpg
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Plant
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd cantilever-villa-plant.jpg
+map_Bump -bm 1 cantilever-villa-plant_normal.jpg
+
+newmtl Wood_Dark
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd cantilever-villa-woodDark.jpg
+map_Bump -bm 1 cantilever-villa-woodDark_normal.jpg
+
+newmtl Render_Grey
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd cantilever-villa-renderGrey.jpg
+map_Bump -bm 1 cantilever-villa-renderGrey_normal.jpg

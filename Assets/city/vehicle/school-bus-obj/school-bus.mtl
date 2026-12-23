@@ -1,0 +1,495 @@
+# Materials for school-bus.obj
+
+newmtl Gap
+Kd 0.0235 0.0235 0.0275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Under
+Kd 0.1373 0.1412 0.1529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Seal
+Kd 0.0431 0.0431 0.0471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Plastic
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 144.4
+Pr 0.62
+Pm 0
+illum 2
+map_Kd school-bus-plastic.jpg
+map_Bump -bm 1 school-bus-plastic_normal.jpg
+
+newmtl Rubber
+Kd 0.0784 0.0784 0.0824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Wiper
+Kd 0.0627 0.0667 0.0706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.0588 0.0824 0.098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 960.4
+Pr 0.02
+Pm 0.1
+d 0.44
+illum 2
+
+newmtl Frit
+Kd 0.0196 0.0235 0.0235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Chrome
+Kd 0.8902 0.902 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 864.9
+Pr 0.07
+Pm 1
+illum 2
+
+newmtl Steel
+Kd 0.4902 0.5059 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Chassis
+Kd 0.1098 0.1137 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.4
+illum 2
+
+newmtl Axle
+Kd 0.1373 0.1451 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0.5
+illum 2
+
+newmtl Engine
+Kd 0.2275 0.2471 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.5
+illum 2
+
+newmtl Damper
+Kd 0.2314 0.2431 0.2588
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Lamp_Red
+Kd 0.7608 0.051 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 0
+Ke 0.2902 0 0
+illum 2
+
+newmtl Lamp_Amber
+Kd 0.851 0.4706 0.0392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 705.6
+Pr 0.16
+Pm 0
+Ke 0.2902 0.1333 0
+illum 2
+
+newmtl Lens_Dim
+Kd 0.8745 0.902 0.9333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.4
+illum 2
+
+newmtl Reflector_White
+Kd 0.9098 0.9176 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Mirror
+Kd 0.7647 0.8 0.8235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 1
+illum 2
+
+newmtl Mirror_Case
+Kd 0.0824 0.0902 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Plate
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd school-bus-plates.jpg
+
+newmtl Plate_Back
+Kd 0.5451 0.5569 0.5726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.8
+illum 2
+
+newmtl Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd school-bus-trim.jpg
+map_Bump -bm 1 school-bus-trim_normal.jpg
+
+newmtl Headliner
+Kd 0.6471 0.6392 0.6118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Pedal
+Kd 0.6039 0.6196 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.9
+illum 2
+
+newmtl Belt_Red
+Kd 0.6118 0.0627 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Roof_White
+Kd 0.902 0.9098 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 336.4
+Pr 0.42
+Pm 0
+illum 2
+
+newmtl Yellow
+Kd 0.9412 0.651 0.051
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Black_Matt
+Kd 0.0745 0.0784 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Lining
+Kd 0.7882 0.8 0.7961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Lining_Dark
+Kd 0.3647 0.3961 0.4196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Floor
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd school-bus-floor.jpg
+
+newmtl Seat_Green
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd school-bus-leatherGreen.jpg
+map_Bump -bm 1 school-bus-leatherGreen_normal.jpg
+
+newmtl Seat_Driver
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd school-bus-leather.jpg
+map_Bump -bm 1 school-bus-leather_normal.jpg
+
+newmtl Grab_Steel
+Kd 0.7686 0.7882 0.8039
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 608.4
+Pr 0.22
+Pm 1
+illum 2
+
+newmtl Light
+Kd 0.9569 0.9686 0.9647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+Ke 0.5608 0.6039 0.5961
+illum 2
+
+newmtl Labels
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd school-bus-labels.png
+map_d school-bus-labels.png
+
+newmtl Lamp_Dome_Red
+Kd 0.8157 0.0784 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 0
+Ke 0.2392 0 0.0118
+illum 2
+
+newmtl Lamp_Dome_Amber
+Kd 0.8863 0.5255 0.0471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 0
+Ke 0.251 0.1255 0
+illum 2
+
+newmtl Grab
+Kd 0.9059 0.698 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl White_Gloss
+Kd 0.9059 0.9137 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Stop_Red
+Kd 0.7608 0.0706 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Bolt
+Kd 0.4588 0.4745 0.4941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 1
+illum 2
+
+newmtl Rim_Black
+Kd 0.1137 0.1216 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.5
+illum 2
+
+newmtl Hub
+Kd 0.2706 0.2863 0.302
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.8
+illum 2
+
+newmtl Nut
+Kd 0.5529 0.5686 0.5882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 1
+illum 2
+
+newmtl Disc
+Kd 0.4353 0.4471 0.4628
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Tyre
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 6.4
+Pr 0.92
+Pm 0
+illum 2
+map_Kd school-bus-rubber.jpg
+map_Bump -bm 1 school-bus-rubber_normal.jpg
+
+newmtl Tread_Steer
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 4.9
+Pr 0.93
+Pm 0
+illum 2
+map_Kd school-bus-treadSteer.jpg
+map_Bump -bm 1 school-bus-treadSteer_normal.jpg
+
+newmtl Sidewall
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd school-bus-side.jpg
+map_Bump -bm 1 school-bus-side_normal.jpg
+
+newmtl Drum
+Kd 0.2314 0.2196 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0.6
+illum 2
+
+newmtl Tread_Drive
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd school-bus-treadDrive.jpg
+map_Bump -bm 1 school-bus-treadDrive_normal.jpg

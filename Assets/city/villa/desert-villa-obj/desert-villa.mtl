@@ -1,0 +1,139 @@
+# Materials for desert-villa.obj
+
+newmtl Render_Warm
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd desert-villa-renderWarm.jpg
+map_Bump -bm 1 desert-villa-renderWarm_normal.jpg
+
+newmtl Roof_Flat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd desert-villa-roofFlat.jpg
+map_Bump -bm 1 desert-villa-roofFlat_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd desert-villa-concrete.jpg
+map_Bump -bm 1 desert-villa-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd desert-villa-stoneTrim.jpg
+map_Bump -bm 1 desert-villa-stoneTrim_normal.jpg
+
+newmtl Frame_Black
+Kd 0.1373 0.1412 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.4
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Door_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd desert-villa-doorWood.jpg
+map_Bump -bm 1 desert-villa-doorWood_normal.jpg
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Wood_Dark
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd desert-villa-woodDark.jpg
+map_Bump -bm 1 desert-villa-woodDark_normal.jpg
+
+newmtl Water
+Kd 0.1843 0.5765 0.698
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 921.6
+Pr 0.04
+Pm 0.1
+illum 2
+
+newmtl Pool_Tile
+Kd 0.651 0.8392 0.8745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Bark
+Kd 0.3569 0.2745 0.2039
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Cushion
+Kd 0.9216 0.902 0.8549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Palm
+Kd 0.3098 0.4784 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2

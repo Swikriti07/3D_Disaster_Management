@@ -1,0 +1,141 @@
+# Materials for duplex-house.obj
+
+newmtl Shingles
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd duplex-house-shingles.jpg
+map_Bump -bm 1 duplex-house-shingles_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd duplex-house-concrete.jpg
+map_Bump -bm 1 duplex-house-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd duplex-house-stoneTrim.jpg
+map_Bump -bm 1 duplex-house-stoneTrim_normal.jpg
+
+newmtl Trim
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Fascia
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Soffit
+Kd 0.8941 0.8784 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Door_Green
+Kd 0.1686 0.2667 0.2039
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Garage
+Kd 0.9451 0.9373 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Plant
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd duplex-house-plant.jpg
+map_Bump -bm 1 duplex-house-plant_normal.jpg
+
+newmtl Siding_Sage
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd duplex-house-sidingSage.jpg
+map_Bump -bm 1 duplex-house-sidingSage_normal.jpg
+
+newmtl Siding_Cream
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd duplex-house-sidingCream.jpg
+map_Bump -bm 1 duplex-house-sidingCream_normal.jpg
+
+newmtl Asphalt_Drive
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd duplex-house-driveway.jpg
+map_Bump -bm 1 duplex-house-driveway_normal.jpg

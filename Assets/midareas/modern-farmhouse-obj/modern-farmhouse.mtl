@@ -1,0 +1,121 @@
+# Materials for modern-farmhouse.obj
+
+newmtl Cladding
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd modern-farmhouse-cladding.jpg
+map_Bump -bm 1 modern-farmhouse-cladding_normal.jpg
+
+newmtl Metal_Roof_Dark
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.5
+illum 2
+map_Kd modern-farmhouse-metalDark.jpg
+map_Bump -bm 1 modern-farmhouse-metalDark_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd modern-farmhouse-concrete.jpg
+map_Bump -bm 1 modern-farmhouse-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd modern-farmhouse-stoneTrim.jpg
+map_Bump -bm 1 modern-farmhouse-stoneTrim_normal.jpg
+
+newmtl Fascia
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Soffit
+Kd 0.8941 0.8784 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Frame_Black
+Kd 0.1373 0.1412 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.4
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Batten_White
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd modern-farmhouse-battenWhite.jpg
+map_Bump -bm 1 modern-farmhouse-battenWhite_normal.jpg
+
+newmtl Asphalt_Drive
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd modern-farmhouse-driveway.jpg
+map_Bump -bm 1 modern-farmhouse-driveway_normal.jpg
+
+newmtl Door_Black
+Kd 0.1177 0.1216 0.1294
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
