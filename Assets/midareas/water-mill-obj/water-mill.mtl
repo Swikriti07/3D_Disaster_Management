@@ -1,0 +1,93 @@
+# Materials for water-mill.obj
+
+newmtl Stone
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd water-mill-masonry.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd water-mill-ashlar.jpg
+
+newmtl Timber
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd water-mill-oak.jpg
+map_Bump -bm 1 water-mill-oak_normal.jpg
+
+newmtl Boards
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd water-mill-boards.jpg
+map_Bump -bm 1 water-mill-boards_normal.jpg
+
+newmtl Door_Wood
+Kd 0.6588 0.502 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd water-mill-boards.jpg
+map_Bump -bm 1 water-mill-boards_normal.jpg
+
+newmtl Tile_Red
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd water-mill-tiles.jpg
+map_Bump -bm 1 water-mill-tiles_normal.jpg
+
+newmtl Iron
+Kd 0.1804 0.1804 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.8
+illum 2
+
+newmtl Glass_Lead
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 722.5
+Pr 0.15
+Pm 0.2
+illum 2
+map_Kd water-mill-leaded.jpg
+
+newmtl Water
+Kd 0.2353 0.3608 0.3843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.2
+illum 2
