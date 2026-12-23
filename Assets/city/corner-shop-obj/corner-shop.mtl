@@ -1,0 +1,364 @@
+# Materials for corner-shop.obj
+
+newmtl Stucco_Sky
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd corner-shop-stuccoSky.jpg
+map_Bump -bm 1 corner-shop-stuccoSky_normal.jpg
+
+newmtl Awning_Green
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd corner-shop-awnGreen.jpg
+
+newmtl Sign_Grocer
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd corner-shop-sign_Sign_Grocer.jpg
+
+newmtl Sign_Grocer_Side
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd corner-shop-sign_Sign_Grocer_Side.jpg
+
+newmtl Paint_Navy
+Kd 0.1333 0.2039 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Trim
+Kd 0.9529 0.9412 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd corner-shop-stoneTrim.jpg
+map_Bump -bm 1 corner-shop-stoneTrim_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd corner-shop-concrete.jpg
+map_Bump -bm 1 corner-shop-concrete_normal.jpg
+
+newmtl Paving
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd corner-shop-paving.jpg
+map_Bump -bm 1 corner-shop-paving_normal.jpg
+
+newmtl Kerb
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd corner-shop-kerb.jpg
+map_Bump -bm 1 corner-shop-kerb_normal.jpg
+
+newmtl Roof_Flat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd corner-shop-roofFlat.jpg
+map_Bump -bm 1 corner-shop-roofFlat_normal.jpg
+
+newmtl Flue
+Kd 0.6392 0.3373 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Gutter
+Kd 0.1647 0.1686 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.3
+illum 2
+
+newmtl Glass
+Kd 0.1843 0.2392 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Shop_Glass
+Kd 0.8392 0.902 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0.1
+d 0.16
+illum 2
+
+newmtl Interior
+Kd 0.9373 0.898 0.8118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+Ke 0.1647 0.1373 0.0941
+illum 2
+
+newmtl Display_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd corner-shop-oak.jpg
+map_Bump -bm 1 corner-shop-oak_normal.jpg
+
+newmtl Door_Grey
+Kd 0.2902 0.3059 0.3216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Iron
+Kd 0.1137 0.1177 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Steel
+Kd 0.651 0.6706 0.6863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 1
+illum 2
+
+newmtl Brass
+Kd 0.7529 0.6039 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Crate_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd corner-shop-crate.jpg
+map_Bump -bm 1 corner-shop-crate_normal.jpg
+
+newmtl Cherry
+Kd 0.702 0.0706 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Book_Cream
+Kd 0.902 0.8627 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+
+newmtl Cap_White
+Kd 0.9569 0.9569 0.949
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Apple_Red
+Kd 0.7216 0.1255 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Orange
+Kd 0.9412 0.5412 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Lemon
+Kd 0.949 0.8314 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Lime
+Kd 0.4745 0.702 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Pear
+Kd 0.7373 0.8039 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Can_Red
+Kd 0.7608 0.2275 0.1961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.6
+illum 2
+
+newmtl Can_Green
+Kd 0.2353 0.5412 0.298
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.6
+illum 2
+
+newmtl Can_Yellow
+Kd 0.902 0.7216 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.6
+illum 2
+
+newmtl Box_Blue
+Kd 0.2275 0.4353 0.7529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Box_Orange
+Kd 0.898 0.5412 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Box_White
+Kd 0.949 0.949 0.9333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Box_Green
+Kd 0.3098 0.6275 0.3922
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Box_Pink
+Kd 0.902 0.5647 0.6902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2

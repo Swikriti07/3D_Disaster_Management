@@ -1,0 +1,1041 @@
+# Materials for city-zoo.obj
+
+newmtl Base_Earth
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-earth.jpg
+map_Bump -bm 1 city-zoo-earth_normal.jpg
+
+newmtl Road_Asphalt
+Kd 0.4784 0.4784 0.4863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-asphalt.jpg
+map_Bump -bm 1 city-zoo-asphalt_normal.jpg
+
+newmtl Lot_Asphalt
+Kd 0.5412 0.5412 0.5412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-asphalt.jpg
+map_Bump -bm 1 city-zoo-asphalt_normal.jpg
+
+newmtl Road_Line
+Kd 0.9373 0.9373 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Kerb_Stone
+Kd 0.8314 0.8235 0.8
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Pavement
+Kd 0.8627 0.8471 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Plaza_Stone
+Kd 0.9098 0.8627 0.7961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Lawn
+Kd 0.6118 0.7686 0.4235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd city-zoo-grass.jpg
+map_Bump -bm 1 city-zoo-grass_normal.jpg
+
+newmtl Play_Mat
+Kd 0.7216 0.3451 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Road_Edge
+Kd 0.9373 0.9373 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Zoo_Path
+Kd 0.8471 0.8 0.6902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Enc_Grass
+Kd 0.7216 0.7059 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd city-zoo-grass.jpg
+map_Bump -bm 1 city-zoo-grass_normal.jpg
+
+newmtl Enc_Dirt
+Kd 0.6627 0.5255 0.3765
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd city-zoo-earth.jpg
+map_Bump -bm 1 city-zoo-earth_normal.jpg
+
+newmtl Enc_Rock
+Kd 0.6549 0.6353 0.6039
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Pond_Bed
+Kd 0.3686 0.3529 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd city-zoo-earth.jpg
+map_Bump -bm 1 city-zoo-earth_normal.jpg
+
+newmtl Zoo_Water
+Kd 0.3098 0.549 0.549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 883.6
+Pr 0.06
+Pm 0.1
+d 0.82
+illum 2
+
+newmtl Zoo_Rock
+Kd 0.5608 0.5412 0.502
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Fence_Post
+Kd 0.2353 0.3529 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Fence_Mesh
+Kd 0.3647 0.4863 0.4
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+d 0.22
+illum 2
+
+newmtl Roof_Green
+Kd 0.2431 0.3686 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Barn_Timber
+Kd 0.5412 0.4157 0.2824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-planks.jpg
+map_Bump -bm 1 city-zoo-planks_normal.jpg
+
+newmtl Gate_Wall
+Kd 0.9137 0.8824 0.8118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-concrete.jpg
+map_Bump -bm 1 city-zoo-concrete_normal.jpg
+
+newmtl Zoo_Green
+Kd 0.1843 0.4196 0.2745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Office_Glass
+Kd 0.4353 0.5922 0.6824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 883.6
+Pr 0.06
+Pm 0.5
+illum 2
+
+newmtl Office_Dark
+Kd 0.2353 0.2588 0.2824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Steel_Plate
+Kd 0.6431 0.6667 0.6902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.8
+illum 2
+
+newmtl Opening_Dark
+Kd 0.1412 0.1529 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl WL_Eye
+Kd 0.0706 0.0588 0.051
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.2
+illum 2
+
+newmtl WL_Fur_Black
+Kd 0.1216 0.1137 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Giraffe
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_giraffe.jpg
+map_Bump -bm 1 city-zoo-WL_giraffe_normal.jpg
+
+newmtl WL_Fur_Giraffe
+Kd 0.8941 0.8118 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Fur_GiraffeDark
+Kd 0.2902 0.1843 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Inner_Ear
+Kd 0.7529 0.5412 0.4784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl WL_Hoof
+Kd 0.1647 0.1451 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl WL_Nose
+Kd 0.102 0.0902 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl WL_Zebra
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_zebra.jpg
+map_Bump -bm 1 city-zoo-WL_zebra_normal.jpg
+
+newmtl WL_Fur_White
+Kd 0.9373 0.9216 0.8863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl SA_Coat_Impala
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_coatImpala.jpg
+
+newmtl SA_Fur_Impala
+Kd 0.6902 0.4392 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Fur_ImpalaLight
+Kd 0.949 0.9255 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Fur_ImpalaDark
+Kd 0.1647 0.1255 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Eye
+Kd 0.0706 0.0588 0.051
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.2
+illum 2
+
+newmtl SA_Inner_Ear
+Kd 0.6627 0.4706 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl SA_Nose
+Kd 0.102 0.0902 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl SA_Horn
+Kd 0.2275 0.2 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl SA_Hoof
+Kd 0.1647 0.1451 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl SA_Coat_Gnu
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_coatGnu.jpg
+
+newmtl SA_Fur_Gnu
+Kd 0.4235 0.4314 0.4549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Fur_GnuDark
+Kd 0.149 0.149 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Horn_Black
+Kd 0.102 0.0902 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Leaf_Dark
+Kd 0.3686 0.5412 0.2745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-leaves.jpg
+map_Bump -bm 1 city-zoo-leaves_normal.jpg
+
+newmtl Bark_Grey
+Kd 0.5412 0.4784 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-pbark.jpg
+map_Bump -bm 1 city-zoo-pbark_normal.jpg
+
+newmtl WL_Skin_Elephant
+Kd 0.5922 0.5686 0.5451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 78.4
+Pr 0.72
+Pm 0
+illum 2
+map_Kd city-zoo-WL_skin.jpg
+map_Bump -bm 1 city-zoo-WL_skin_normal.jpg
+
+newmtl WL_Tusk
+Kd 0.9294 0.8902 0.7882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl WL_Toenail
+Kd 0.8275 0.7843 0.698
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl WL_Fur_LionLight
+Kd 0.8784 0.7843 0.6196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Fur_Lion
+Kd 0.7255 0.5412 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Fur_Mane
+Kd 0.4784 0.3059 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Fur_ManeDark
+Kd 0.2431 0.1569 0.0941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl WL_Fur_ManeLight
+Kd 0.6588 0.4706 0.2471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd city-zoo-WL_fur.jpg
+map_Bump -bm 1 city-zoo-WL_fur_normal.jpg
+
+newmtl Rock_Grey
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd city-zoo-wkrock.jpg
+map_Bump -bm 1 city-zoo-wkrock_normal.jpg
+
+newmtl WL_Skin_Hippo
+Kd 0.4941 0.4196 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd city-zoo-WL_skin.jpg
+map_Bump -bm 1 city-zoo-WL_skin_normal.jpg
+
+newmtl WL_Skin_HippoPink
+Kd 0.7882 0.5647 0.5333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd city-zoo-WL_skin.jpg
+map_Bump -bm 1 city-zoo-WL_skin_normal.jpg
+
+newmtl WL_Skin_Rhino
+Kd 0.5804 0.5569 0.5216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 78.4
+Pr 0.72
+Pm 0
+illum 2
+map_Kd city-zoo-WL_skin.jpg
+map_Bump -bm 1 city-zoo-WL_skin_normal.jpg
+
+newmtl WL_Rhino_Horn
+Kd 0.5216 0.4824 0.4235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl AA_Ringed_Skin
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd city-zoo-AA_tRinged.jpg
+
+newmtl AA_Sea_Eye
+Kd 0.0431 0.0431 0.0471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0
+illum 2
+
+newmtl AA_Seal_Nose
+Kd 0.102 0.0941 0.0941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl AA_Whisker
+Kd 0.9569 0.9451 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl AA_Seal_Dark
+Kd 0.2902 0.298 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl AA_Flipper_Claw
+Kd 0.1647 0.1412 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl SA_Coat_Warthog
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_coatWarthog.jpg
+
+newmtl SA_Fur_Warthog
+Kd 0.4314 0.3922 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Fur_WarthogDark
+Kd 0.2275 0.1961 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd city-zoo-SA_fur.jpg
+map_Bump -bm 1 city-zoo-SA_fur_normal.jpg
+
+newmtl SA_Skin_Dark
+Kd 0.2275 0.2039 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl SA_Tusk
+Kd 0.9098 0.8627 0.7529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Deck_Timber
+Kd 0.6549 0.4784 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd city-zoo-planks.jpg
+map_Bump -bm 1 city-zoo-planks_normal.jpg
+
+newmtl Canvas_Sail
+Kd 0.9255 0.8941 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Patio_White
+Kd 0.9255 0.9216 0.902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Patio_Teak
+Kd 0.6902 0.5177 0.3451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd city-zoo-planks.jpg
+map_Bump -bm 1 city-zoo-planks_normal.jpg
+
+newmtl Tramp_Mat
+Kd 0.1098 0.1098 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Play_Blue
+Kd 0.1804 0.4314 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Steel
+Kd 0.7843 0.8 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.7
+illum 2
+
+newmtl Play_Red
+Kd 0.8471 0.251 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Yellow
+Kd 0.9412 0.7529 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Green
+Kd 0.2431 0.6588 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Iron_Black
+Kd 0.1647 0.1647 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Lamp_Glow
+Kd 1 0.9647 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+Ke 0.9098 0.8627 0.7529
+illum 2
+
+newmtl Post_Green
+Kd 0.1804 0.2902 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Bin_Green
+Kd 0.1726 0.2902 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Guard_Iron
+Kd 0.1098 0.1137 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.5
+illum 2
+
+newmtl Leaf_Street
+Kd 0.4941 0.6588 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd city-zoo-leaves.jpg
+map_Bump -bm 1 city-zoo-leaves_normal.jpg
+
+newmtl Car_Glass
+Kd 0.102 0.1333 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Tyre
+Kd 0.1098 0.1098 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Rim
+Kd 0.7216 0.7373 0.7529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.8
+illum 2
+
+newmtl Head_Lamp
+Kd 0.9569 0.9412 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0
+Ke 0.7216 0.6902 0.5647
+illum 2
+
+newmtl Tail_Lamp
+Kd 0.6275 0.0941 0.0941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+Ke 0.3529 0.0471 0.0471
+illum 2
+
+newmtl Car_Plastic
+Kd 0.1647 0.1726 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Car_Black
+Kd 0.1177 0.1255 0.1412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Car_Silver
+Kd 0.6588 0.6745 0.6902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.6
+illum 2
+
+newmtl Car_Grey
+Kd 0.3529 0.3686 0.3843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Car_Red
+Kd 0.6588 0.149 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Car_Blue
+Kd 0.149 0.2902 0.5412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Car_White
+Kd 0.9098 0.9098 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+illum 2
+
+newmtl Lamp_Grey
+Kd 0.4157 0.4314 0.4471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2

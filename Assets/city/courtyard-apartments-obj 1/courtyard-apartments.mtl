@@ -1,0 +1,179 @@
+# Materials for courtyard-apartments.obj
+
+newmtl Facade_Courtyard
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd courtyard-apartments-fCourt.jpg
+
+newmtl Roof
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd courtyard-apartments-roof.jpg
+map_Bump -bm 1 courtyard-apartments-roof_normal.jpg
+
+newmtl Paving
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd courtyard-apartments-pave.jpg
+
+newmtl Grass
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd courtyard-apartments-grass.jpg
+map_Bump -bm 1 courtyard-apartments-grass_normal.jpg
+
+newmtl Slab
+Kd 0.8941 0.8863 0.8627
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Stone
+Kd 0.8118 0.7765 0.702
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Brick_Plain
+Kd 0.5412 0.2902 0.2078
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.6235 0.7137 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.1
+d 0.35
+illum 2
+
+newmtl Frame
+Kd 0.1647 0.1804 0.2
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Steel
+Kd 0.6392 0.6627 0.6863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.85
+illum 2
+
+newmtl Canopy
+Kd 0.2275 0.2471 0.2706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Roof_Metal
+Kd 0.4902 0.5137 0.5373
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Unit
+Kd 0.7647 0.7765 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.3
+illum 2
+
+newmtl Fan
+Kd 0.1177 0.1294 0.1412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.3
+illum 2
+
+newmtl Door_Wood
+Kd 0.4157 0.2667 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Timber
+Kd 0.6118 0.4196 0.2471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Bark
+Kd 0.3529 0.2745 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Leaves
+Kd 0.2471 0.4196 0.2078
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Leaves_Light
+Kd 0.3569 0.5412 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
