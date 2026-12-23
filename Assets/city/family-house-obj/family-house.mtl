@@ -1,0 +1,146 @@
+# Materials for family-house.obj
+
+newmtl Siding
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd family-house-siding.jpg
+map_Bump -bm 1 family-house-siding_normal.jpg
+
+newmtl Brick_Red
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd family-house-brickRed.jpg
+map_Bump -bm 1 family-house-brickRed_normal.jpg
+
+newmtl Shingles
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd family-house-shingles.jpg
+map_Bump -bm 1 family-house-shingles_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd family-house-concrete.jpg
+map_Bump -bm 1 family-house-concrete_normal.jpg
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd family-house-stoneTrim.jpg
+map_Bump -bm 1 family-house-stoneTrim_normal.jpg
+
+newmtl Trim
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Fascia
+Kd 0.9373 0.9255 0.8941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Soffit
+Kd 0.8941 0.8784 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.2392 0.2941 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Door_Red
+Kd 0.4784 0.1412 0.1412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Shutter_Black
+Kd 0.149 0.1569 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Garage
+Kd 0.9451 0.9373 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Gutter
+Kd 0.9098 0.902 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.2
+illum 2
+
+newmtl Brass
+Kd 0.7216 0.5843 0.3098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Flue
+Kd 0.6392 0.3373 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2

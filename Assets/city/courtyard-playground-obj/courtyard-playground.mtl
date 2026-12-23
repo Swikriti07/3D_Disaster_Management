@@ -1,0 +1,128 @@
+# Materials for courtyard-playground.obj
+
+newmtl Base_Earth
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd courtyard-playground-earth.jpg
+map_Bump -bm 1 courtyard-playground-earth_normal.jpg
+
+newmtl Kerb_Stone
+Kd 0.8314 0.8235 0.8
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd courtyard-playground-concrete.jpg
+map_Bump -bm 1 courtyard-playground-concrete_normal.jpg
+
+newmtl Pavement
+Kd 0.8627 0.8471 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd courtyard-playground-concrete.jpg
+map_Bump -bm 1 courtyard-playground-concrete_normal.jpg
+
+newmtl Lawn
+Kd 0.6118 0.7686 0.4235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd courtyard-playground-grass.jpg
+map_Bump -bm 1 courtyard-playground-grass_normal.jpg
+
+newmtl Fence_White
+Kd 0.949 0.9412 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Play_Mat
+Kd 0.7216 0.3451 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Tramp_Mat
+Kd 0.1098 0.1098 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Play_Blue
+Kd 0.1804 0.4314 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Steel
+Kd 0.7843 0.8 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.7
+illum 2
+
+newmtl Patio_Teak
+Kd 0.6902 0.5177 0.3451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd courtyard-playground-planks.jpg
+map_Bump -bm 1 courtyard-playground-planks_normal.jpg
+
+newmtl Play_Red
+Kd 0.8471 0.251 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Yellow
+Kd 0.9412 0.7529 0.1882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Play_Green
+Kd 0.2431 0.6588 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2

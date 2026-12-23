@@ -1,0 +1,100 @@
+# Materials for modern-canopy-bus-stop.obj
+
+newmtl Steel_Grey
+Kd 0.3647 0.3922 0.4235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Steel_Dark
+Kd 0.1726 0.1882 0.2078
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Stainless
+Kd 0.7255 0.7451 0.7686
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 1
+illum 2
+
+newmtl Glass
+Kd 0.6235 0.7137 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.1
+d 0.3
+illum 2
+
+newmtl Frosted
+Kd 0.9098 0.9333 0.949
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+d 0.7
+illum 2
+
+newmtl Paving
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd modern-canopy-bus-stop-paving.jpg
+map_Bump -bm 1 modern-canopy-bus-stop-paving_normal.jpg
+
+newmtl Wood_Bench
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+map_Kd modern-canopy-bus-stop-wood.jpg
+map_Bump -bm 1 modern-canopy-bus-stop-wood_normal.jpg
+
+newmtl Sign
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+map_Kd modern-canopy-bus-stop-sign.jpg
+
+newmtl Timetable
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd modern-canopy-bus-stop-timetable.jpg
+
+newmtl Lamp
+Kd 0.9647 0.9569 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0
+Ke 0.9098 0.8941 0.8157
+illum 2
