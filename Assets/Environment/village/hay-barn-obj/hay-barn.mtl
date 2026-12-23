@@ -1,0 +1,52 @@
+# Materials for hay-barn.obj
+
+newmtl Corrugated
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0.8
+illum 2
+map_Kd hay-barn-corr.jpg
+map_Bump -bm 1 hay-barn-corr_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd hay-barn-concrete.jpg
+map_Bump -bm 1 hay-barn-concrete_normal.jpg
+
+newmtl Hay
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd hay-barn-straw.jpg
+map_Bump -bm 1 hay-barn-straw_normal.jpg
+
+newmtl Twine
+Kd 0.8118 0.6078 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Steel_Frame
+Kd 0.3647 0.3922 0.4196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.4
+illum 2

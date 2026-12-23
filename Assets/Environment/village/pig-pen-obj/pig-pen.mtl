@@ -1,0 +1,96 @@
+# Materials for pig-pen.obj
+
+newmtl Wood_Fence
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd pig-pen-fence.jpg
+map_Bump -bm 1 pig-pen-fence_normal.jpg
+
+newmtl Wood_Coop
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd pig-pen-coopBoards.jpg
+map_Bump -bm 1 pig-pen-coopBoards_normal.jpg
+
+newmtl Wood_Dark
+Kd 0.4784 0.3922 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd pig-pen-fence.jpg
+map_Bump -bm 1 pig-pen-fence_normal.jpg
+
+newmtl Corrugated
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0.8
+illum 2
+map_Kd pig-pen-corr.jpg
+map_Bump -bm 1 pig-pen-corr_normal.jpg
+
+newmtl Hay
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd pig-pen-straw.jpg
+map_Bump -bm 1 pig-pen-straw_normal.jpg
+
+newmtl Water
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0
+illum 2
+map_Kd pig-pen-water.jpg
+map_Bump -bm 1 pig-pen-water_normal.jpg
+
+newmtl Dirt
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd pig-pen-dirt.jpg
+map_Bump -bm 1 pig-pen-dirt_normal.jpg
+
+newmtl Core
+Kd 0.0902 0.098 0.1059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Corn
+Kd 0.8627 0.6196 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2

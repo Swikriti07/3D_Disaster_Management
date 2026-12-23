@@ -1,0 +1,90 @@
+# Materials for horse-stable.obj
+
+newmtl Trim_White
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd horse-stable-trim.jpg
+map_Bump -bm 1 horse-stable-trim_normal.jpg
+
+newmtl Wood_Coop
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd horse-stable-coopBoards.jpg
+map_Bump -bm 1 horse-stable-coopBoards_normal.jpg
+
+newmtl Wood_Dark
+Kd 0.4784 0.3922 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd horse-stable-fence.jpg
+map_Bump -bm 1 horse-stable-fence_normal.jpg
+
+newmtl Steel_Dark
+Kd 0.2039 0.2196 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd horse-stable-concrete.jpg
+map_Bump -bm 1 horse-stable-concrete_normal.jpg
+
+newmtl Glass_Dark
+Kd 0.1137 0.1647 0.2
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.4
+illum 2
+
+newmtl Roof_Green
+Kd 0.1804 0.3529 0.2431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.15
+illum 2
+
+newmtl Shutter
+Kd 0.1843 0.3098 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.15
+illum 2
+
+newmtl Core
+Kd 0.0902 0.098 0.1059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2

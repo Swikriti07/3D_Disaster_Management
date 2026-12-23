@@ -1,0 +1,4 @@
+Assets/city/TEXTURES(1)/BUILDING[[:space:]](1).fbx filter=lfs diff=lfs merge=lfs -text
+Assets/city/road/parking-lot/source/Parking.7z filter=lfs diff=lfs merge=lfs -text
+Assets/city/vehicle/hyundai-creta-2016/source/creta_hp.fbx filter=lfs diff=lfs merge=lfs -text
+Assets/city/b8_free_textures/b8_free.obj filter=lfs diff=lfs merge=lfs -text

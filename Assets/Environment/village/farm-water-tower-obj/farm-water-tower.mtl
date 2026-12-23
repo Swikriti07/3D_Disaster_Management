@@ -1,0 +1,54 @@
+# Materials for farm-water-tower.obj
+
+newmtl Roof_Shingle
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd farm-water-tower-shingle.jpg
+map_Bump -bm 1 farm-water-tower-shingle_normal.jpg
+
+newmtl Wood_Fence
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd farm-water-tower-fence.jpg
+map_Bump -bm 1 farm-water-tower-fence_normal.jpg
+
+newmtl Wood_Dark
+Kd 0.4784 0.3922 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd farm-water-tower-fence.jpg
+map_Bump -bm 1 farm-water-tower-fence_normal.jpg
+
+newmtl Steel_Dark
+Kd 0.2039 0.2196 0.2353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd farm-water-tower-concrete.jpg
+map_Bump -bm 1 farm-water-tower-concrete_normal.jpg

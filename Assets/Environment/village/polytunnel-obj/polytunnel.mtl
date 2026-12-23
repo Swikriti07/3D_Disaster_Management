@@ -1,0 +1,51 @@
+# Materials for polytunnel.obj
+
+newmtl Wood_Fence
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd polytunnel-fence.jpg
+map_Bump -bm 1 polytunnel-fence_normal.jpg
+
+newmtl Galvanised
+Kd 0.6627 0.6863 0.7059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 336.4
+Pr 0.42
+Pm 0.78
+illum 2
+
+newmtl Dirt
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd polytunnel-dirt.jpg
+map_Bump -bm 1 polytunnel-dirt_normal.jpg
+
+newmtl Poly
+Kd 0.9137 0.9412 0.949
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+d 0.42
+illum 2
+
+newmtl Leaf
+Kd 0.3098 0.5569 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
