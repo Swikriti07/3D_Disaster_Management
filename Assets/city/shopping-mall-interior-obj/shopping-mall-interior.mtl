@@ -1,0 +1,417 @@
+# Materials for shopping-mall-interior.obj
+
+newmtl Base_Earth
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-earth.jpg
+map_Bump -bm 1 shopping-mall-interior-earth_normal.jpg
+
+newmtl Pavement
+Kd 0.8627 0.8471 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Mall_Floor
+Kd 0.9255 0.9059 0.8667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Mall_Floor_Dark
+Kd 0.7255 0.6902 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Front_Glass
+Kd 0.1647 0.2275 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 810
+Pr 0.1
+Pm 0.4
+illum 2
+
+newmtl Shop_Glass
+Kd 0.1686 0.2275 0.2706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Mall_Wall
+Kd 0.949 0.9412 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Slab_Edge
+Kd 0.8627 0.8549 0.8314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Rail_Black
+Kd 0.1137 0.1216 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Red
+Kd 0.7529 0.2235 0.1686
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Blue
+Kd 0.1843 0.4353 0.6902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Green
+Kd 0.2471 0.6039 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Yellow
+Kd 0.8863 0.7059 0.2275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Teal
+Kd 0.1843 0.5412 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Plum
+Kd 0.4824 0.2471 0.4314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Orange
+Kd 0.8784 0.4824 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Panel_Grey
+Kd 0.3647 0.3922 0.4196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Glass_Rail
+Kd 0.8118 0.902 0.9333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0
+d 0.3
+illum 2
+
+newmtl Esc_Steel
+Kd 0.7137 0.7373 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0.75
+illum 2
+
+newmtl Esc_Step
+Kd 0.2314 0.2471 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.5
+illum 2
+
+newmtl Esc_Plate
+Kd 0.6157 0.6392 0.6588
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0.7
+illum 2
+
+newmtl Mullion
+Kd 0.2353 0.2588 0.2824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Glass_Wall
+Kd 0.498 0.651 0.749
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.4
+illum 2
+
+newmtl Pool_Water
+Kd 0.7843 0.9569 0.9569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 921.6
+Pr 0.04
+Pm 0.1
+illum 2
+map_Kd shopping-mall-interior-avlagoon.jpg
+map_Bump -bm 1 shopping-mall-interior-avlagoon_normal.jpg
+
+newmtl Fountain_Stone
+Kd 0.851 0.8118 0.7412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Water_Fall
+Kd 0.8941 0.9647 0.9804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 810
+Pr 0.1
+Pm 0
+d 0.45
+illum 2
+
+newmtl Mulch
+Kd 0.5412 0.4157 0.3137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-earth.jpg
+map_Bump -bm 1 shopping-mall-interior-earth_normal.jpg
+
+newmtl Planter_Stone
+Kd 0.7412 0.7137 0.6667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-concrete.jpg
+map_Bump -bm 1 shopping-mall-interior-concrete_normal.jpg
+
+newmtl Leaf_Street
+Kd 0.4941 0.6588 0.3529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-leaves.jpg
+map_Bump -bm 1 shopping-mall-interior-leaves_normal.jpg
+
+newmtl Bark_Grey
+Kd 0.5412 0.4784 0.4157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-pbark.jpg
+map_Bump -bm 1 shopping-mall-interior-pbark_normal.jpg
+
+newmtl Counter_Top
+Kd 0.7882 0.8 0.8157
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0.6
+illum 2
+
+newmtl Screen_Dark
+Kd 0.0824 0.098 0.1137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0.3
+illum 2
+
+newmtl Iron_Black
+Kd 0.1647 0.1647 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Patio_Teak
+Kd 0.6902 0.5177 0.3451
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-planks.jpg
+map_Bump -bm 1 shopping-mall-interior-planks_normal.jpg
+
+newmtl Leaf_Dark
+Kd 0.3686 0.5412 0.2745
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd shopping-mall-interior-leaves.jpg
+map_Bump -bm 1 shopping-mall-interior-leaves_normal.jpg
+
+newmtl Lamp_Glow
+Kd 1 0.9647 0.8784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 490
+Pr 0.3
+Pm 0
+Ke 0.9098 0.8627 0.7529
+illum 2
+
+newmtl Bin_Green
+Kd 0.1726 0.2902 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Guard_Iron
+Kd 0.1098 0.1137 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.5
+illum 2
+
+newmtl Cafe_Table
+Kd 0.8471 0.8314 0.8
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.3
+illum 2
+
+newmtl Cafe_Chair
+Kd 0.2275 0.2353 0.2431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Roof_White
+Kd 0.9333 0.9333 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Lamp_Grey
+Kd 0.4157 0.4314 0.4471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Patio_White
+Kd 0.9255 0.9216 0.902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
