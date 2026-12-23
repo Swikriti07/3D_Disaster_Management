@@ -1,0 +1,301 @@
+# Materials for bookshop.obj
+
+newmtl Sign_Books
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd bookshop-sign_Sign_Books.jpg
+
+newmtl Blade_Book
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd bookshop-blade_Blade_Book.jpg
+
+newmtl Brick_Red
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd bookshop-brickRed.jpg
+map_Bump -bm 1 bookshop-brickRed_normal.jpg
+
+newmtl Paint_Green
+Kd 0.1412 0.2902 0.2196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Trim
+Kd 0.9529 0.9412 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bookshop-stoneTrim.jpg
+map_Bump -bm 1 bookshop-stoneTrim_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd bookshop-concrete.jpg
+map_Bump -bm 1 bookshop-concrete_normal.jpg
+
+newmtl Paving
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bookshop-paving.jpg
+map_Bump -bm 1 bookshop-paving_normal.jpg
+
+newmtl Kerb
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bookshop-kerb.jpg
+map_Bump -bm 1 bookshop-kerb_normal.jpg
+
+newmtl Roof_Flat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd bookshop-roofFlat.jpg
+map_Bump -bm 1 bookshop-roofFlat_normal.jpg
+
+newmtl Flue
+Kd 0.6392 0.3373 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Gutter
+Kd 0.1647 0.1686 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.3
+illum 2
+
+newmtl Glass
+Kd 0.1843 0.2392 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Shop_Glass
+Kd 0.8392 0.902 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0.1
+d 0.16
+illum 2
+
+newmtl Interior
+Kd 0.9373 0.898 0.8118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+Ke 0.1647 0.1373 0.0941
+illum 2
+
+newmtl Display_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd bookshop-oak.jpg
+map_Bump -bm 1 bookshop-oak_normal.jpg
+
+newmtl Door_Grey
+Kd 0.2902 0.3059 0.3216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Iron
+Kd 0.1137 0.1177 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Brass
+Kd 0.7529 0.6039 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Wood_Bench
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd bookshop-benchWood.jpg
+map_Bump -bm 1 bookshop-benchWood_normal.jpg
+
+newmtl Chalkboard
+Kd 0.149 0.1647 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Book_Red
+Kd 0.5569 0.1647 0.1647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Book_Blue
+Kd 0.1726 0.2902 0.4784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Book_Green
+Kd 0.1843 0.3529 0.2431
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Book_Cream
+Kd 0.902 0.8627 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+
+newmtl Book_Navy
+Kd 0.1216 0.1647 0.2667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Book_Brown
+Kd 0.4157 0.2667 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Book_Ochre
+Kd 0.7529 0.5412 0.1726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Pages
+Kd 0.949 0.9255 0.8627
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Tyre
+Kd 0.1216 0.1216 0.1294
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Lamp_Glass
+Kd 1 0.9451 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0
+Ke 1 0.8863 0.6275
+illum 2

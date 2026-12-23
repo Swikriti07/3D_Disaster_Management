@@ -1,0 +1,350 @@
+# Materials for bakery.obj
+
+newmtl Stucco_Cream
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 14.4
+Pr 0.88
+Pm 0
+illum 2
+map_Kd bakery-stuccoCream.jpg
+map_Bump -bm 1 bakery-stuccoCream_normal.jpg
+
+newmtl Flower_Red
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd bakery-bloomRed.jpg
+map_Bump -bm 1 bakery-bloomRed_normal.jpg
+
+newmtl Flower_White
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd bakery-bloomWhite.jpg
+map_Bump -bm 1 bakery-bloomWhite_normal.jpg
+
+newmtl Awning_Brown
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd bakery-awnBrown.jpg
+
+newmtl Sign_Bakery
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd bakery-sign_Sign_Bakery.jpg
+
+newmtl Blade_Bread
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd bakery-blade_Blade_Bread.jpg
+
+newmtl Paint_Brown
+Kd 0.3569 0.2275 0.149
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Trim
+Kd 0.9529 0.9412 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+
+newmtl Stone_Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bakery-stoneTrim.jpg
+map_Bump -bm 1 bakery-stoneTrim_normal.jpg
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd bakery-concrete.jpg
+map_Bump -bm 1 bakery-concrete_normal.jpg
+
+newmtl Paving
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bakery-paving.jpg
+map_Bump -bm 1 bakery-paving_normal.jpg
+
+newmtl Kerb
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bakery-kerb.jpg
+map_Bump -bm 1 bakery-kerb_normal.jpg
+
+newmtl Roof_Flat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd bakery-roofFlat.jpg
+map_Bump -bm 1 bakery-roofFlat_normal.jpg
+
+newmtl Flue
+Kd 0.6392 0.3373 0.2314
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Gutter
+Kd 0.1647 0.1686 0.1804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.3
+illum 2
+
+newmtl Glass
+Kd 0.1843 0.2392 0.2902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.5
+illum 2
+
+newmtl Shop_Glass
+Kd 0.8392 0.902 0.9255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0.1
+d 0.16
+illum 2
+
+newmtl Interior
+Kd 0.9373 0.898 0.8118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+Ke 0.1647 0.1373 0.0941
+illum 2
+
+newmtl Display_Wood
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0
+illum 2
+map_Kd bakery-oak.jpg
+map_Bump -bm 1 bakery-oak_normal.jpg
+
+newmtl Door_Grey
+Kd 0.2902 0.3059 0.3216
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Iron
+Kd 0.1137 0.1177 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.6
+illum 2
+
+newmtl Steel
+Kd 0.651 0.6706 0.6863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 1
+illum 2
+
+newmtl Chrome
+Kd 0.8745 0.8824 0.8902
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 810
+Pr 0.1
+Pm 1
+illum 2
+
+newmtl Brass
+Kd 0.7529 0.6039 0.3059
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 518.4
+Pr 0.28
+Pm 1
+illum 2
+
+newmtl Wood_Bench
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd bakery-benchWood.jpg
+map_Bump -bm 1 bakery-benchWood_normal.jpg
+
+newmtl Chalkboard
+Kd 0.149 0.1647 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+
+newmtl Hedge
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bakery-hedge.jpg
+map_Bump -bm 1 bakery-hedge_normal.jpg
+
+newmtl Bread
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd bakery-crust.jpg
+map_Bump -bm 1 bakery-crust_normal.jpg
+
+newmtl Bread_Dark
+Kd 0.5412 0.3529 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd bakery-crust.jpg
+map_Bump -bm 1 bakery-crust_normal.jpg
+
+newmtl Bun_Glaze
+Kd 0.7529 0.4784 0.1961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Cake_Sponge
+Kd 0.9098 0.7882 0.5569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Icing_Pink
+Kd 0.9451 0.6627 0.749
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Cherry
+Kd 0.702 0.0706 0.1177
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Wicker
+Kd 0.7882 0.6275 0.4392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 22.5
+Pr 0.85
+Pm 0
+illum 2
+map_Kd bakery-crate.jpg
+map_Bump -bm 1 bakery-crate_normal.jpg
+
+newmtl Lamp_Glass
+Kd 1 0.9451 0.7843
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0
+Ke 1 0.8863 0.6275
+illum 2

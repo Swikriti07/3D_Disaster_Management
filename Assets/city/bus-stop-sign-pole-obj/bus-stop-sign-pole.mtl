@@ -1,0 +1,51 @@
+# Materials for bus-stop-sign-pole.obj
+
+newmtl Steel_Grey
+Kd 0.3647 0.3922 0.4235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.6
+illum 2
+
+newmtl Glass
+Kd 0.6235 0.7137 0.7608
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.1
+d 0.3
+illum 2
+
+newmtl Concrete
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd bus-stop-sign-pole-concrete.jpg
+map_Bump -bm 1 bus-stop-sign-pole-concrete_normal.jpg
+
+newmtl Sign
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+map_Kd bus-stop-sign-pole-sign.jpg
+
+newmtl Timetable
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+map_Kd bus-stop-sign-pole-timetable.jpg
