@@ -1,0 +1,638 @@
+# Materials for electric-bus.obj
+
+newmtl Gap
+Kd 0.0235 0.0235 0.0275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+
+newmtl Under
+Kd 0.1373 0.1412 0.1529
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Seal
+Kd 0.0431 0.0431 0.0471
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+
+newmtl Plastic
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 144.4
+Pr 0.62
+Pm 0
+illum 2
+map_Kd electric-bus-plastic.jpg
+map_Bump -bm 1 electric-bus-plastic_normal.jpg
+
+newmtl Rubber
+Kd 0.0784 0.0784 0.0824
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+
+newmtl Wiper
+Kd 0.0627 0.0667 0.0706
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Glass
+Kd 0.0588 0.0824 0.098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 960.4
+Pr 0.02
+Pm 0.1
+d 0.44
+illum 2
+
+newmtl Frit
+Kd 0.0196 0.0235 0.0235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Chrome
+Kd 0.8902 0.902 0.9137
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 864.9
+Pr 0.07
+Pm 1
+illum 2
+
+newmtl Steel
+Kd 0.4902 0.5059 0.5255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Chassis
+Kd 0.1098 0.1137 0.1255
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0.4
+illum 2
+
+newmtl Axle
+Kd 0.1373 0.1451 0.1569
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 202.5
+Pr 0.55
+Pm 0.5
+illum 2
+
+newmtl Damper
+Kd 0.2314 0.2431 0.2588
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.6
+illum 2
+
+newmtl Lens
+Kd 0.9333 0.9569 0.9804
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0
+d 0.16
+illum 2
+
+newmtl Lamp_Black
+Kd 0.051 0.0588 0.0667
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 608.4
+Pr 0.22
+Pm 0.4
+illum 2
+
+newmtl Lamp_Wall
+Kd 0.1059 0.1177 0.1294
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0.4
+illum 2
+
+newmtl Lamp_Chrome
+Kd 0.7882 0.8078 0.8275
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 1
+illum 2
+
+newmtl Lamp_Red
+Kd 0.7608 0.051 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 0
+Ke 0.2902 0 0
+illum 2
+
+newmtl LED
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 640
+Pr 0.2
+Pm 0
+Ke 0.8745 0.9137 1
+illum 2
+
+newmtl Lamp_Amber
+Kd 0.851 0.4706 0.0392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 705.6
+Pr 0.16
+Pm 0
+Ke 0.2902 0.1333 0
+illum 2
+
+newmtl Lens_Dim
+Kd 0.8745 0.902 0.9333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 902.5
+Pr 0.05
+Pm 0.4
+illum 2
+
+newmtl Reflector
+Kd 0.6039 0.0588 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Reflector_Amber
+Kd 0.8157 0.4784 0.0627
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 562.5
+Pr 0.25
+Pm 0
+illum 2
+
+newmtl Grille
+Kd 0.0745 0.0784 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl Mirror
+Kd 0.7647 0.8 0.8235
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 1
+illum 2
+
+newmtl Mirror_Case
+Kd 0.0824 0.0902 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Plate
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd electric-bus-plates.jpg
+
+newmtl Plate_Back
+Kd 0.5451 0.5569 0.5726
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.8
+illum 2
+
+newmtl Trim
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 62.5
+Pr 0.75
+Pm 0
+illum 2
+map_Kd electric-bus-trim.jpg
+map_Bump -bm 1 electric-bus-trim_normal.jpg
+
+newmtl Headliner
+Kd 0.6471 0.6392 0.6118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 0
+Pr 1
+Pm 0
+illum 2
+
+newmtl Piano
+Kd 0.0314 0.0353 0.0392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 846.4
+Pr 0.08
+Pm 0.1
+illum 2
+
+newmtl Screens
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 774.4
+Pr 0.12
+Pm 0
+Ke 1 1 1
+illum 2
+map_Kd electric-bus-screens.jpg
+map_Ke electric-bus-screens.jpg
+
+newmtl Pedal
+Kd 0.6039 0.6196 0.6353
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.9
+illum 2
+
+newmtl Belt_Red
+Kd 0.6118 0.0627 0.0863
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Livery_Electric
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 409.6
+Pr 0.36
+Pm 0
+illum 2
+map_Kd electric-bus-livElectric.jpg
+
+newmtl Glass_Tint
+Kd 0.0431 0.0667 0.0784
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 960.4
+Pr 0.02
+Pm 0.1
+d 0.6
+illum 2
+
+newmtl Glass_Clear
+Kd 0.7882 0.8392 0.8549
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 940.9
+Pr 0.03
+Pm 0
+d 0.22
+illum 2
+
+newmtl Livery_Fair
+Kd 0.9333 0.9412 0.9412
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+illum 2
+
+newmtl Roof_White
+Kd 0.902 0.9098 0.9098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 336.4
+Pr 0.42
+Pm 0
+illum 2
+
+newmtl Roof_Unit
+Kd 0.8275 0.8431 0.851
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+
+newmtl Unit_Dark
+Kd 0.1647 0.1804 0.1922
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Black_Gloss
+Kd 0.051 0.0549 0.0627
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Lining
+Kd 0.7882 0.8 0.7961
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Lining_Dark
+Kd 0.3647 0.3961 0.4196
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 160
+Pr 0.6
+Pm 0
+illum 2
+
+newmtl Floor
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+map_Kd electric-bus-floor.jpg
+
+newmtl Seat
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd electric-bus-seat.jpg
+
+newmtl Seat_Driver
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0
+illum 2
+map_Kd electric-bus-leather.jpg
+map_Bump -bm 1 electric-bus-leather_normal.jpg
+
+newmtl Seat_Shell
+Kd 0.2471 0.2745 0.298
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl Grab
+Kd 0.9059 0.698 0.1098
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 0
+illum 2
+
+newmtl Strap_Loop
+Kd 0.1686 0.1843 0.2
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 40
+Pr 0.8
+Pm 0
+illum 2
+
+newmtl Light
+Kd 0.9569 0.9686 0.9647
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0
+Ke 0.5608 0.6039 0.5961
+illum 2
+
+newmtl Signs
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+Ke 1 1 1
+illum 2
+map_Kd electric-bus-signs.jpg
+map_Ke electric-bus-signs.jpg
+
+newmtl Labels
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0
+illum 2
+map_Kd electric-bus-labels.png
+map_d electric-bus-labels.png
+
+newmtl Battery
+Kd 0.2039 0.2235 0.2392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0.4
+illum 2
+
+newmtl Door_Frame
+Kd 0.0824 0.0902 0.102
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 250
+Pr 0.5
+Pm 0
+illum 2
+
+newmtl White_Gloss
+Kd 0.9059 0.9137 0.9176
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 0
+illum 2
+
+newmtl Bolt
+Kd 0.4588 0.4745 0.4941
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 384.4
+Pr 0.38
+Pm 1
+illum 2
+
+newmtl Rim_Alu
+Kd 0.8118 0.8275 0.8392
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 739.6
+Pr 0.14
+Pm 1
+illum 2
+
+newmtl Rim_Black
+Kd 0.1137 0.1216 0.1333
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 0.5
+illum 2
+
+newmtl Hub
+Kd 0.2706 0.2863 0.302
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 302.5
+Pr 0.45
+Pm 0.8
+illum 2
+
+newmtl Nut
+Kd 0.5529 0.5686 0.5882
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 422.5
+Pr 0.35
+Pm 1
+illum 2
+
+newmtl Disc
+Kd 0.4353 0.4471 0.4628
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 360
+Pr 0.4
+Pm 1
+illum 2
+
+newmtl Tyre
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 6.4
+Pr 0.92
+Pm 0
+illum 2
+map_Kd electric-bus-rubber.jpg
+map_Bump -bm 1 electric-bus-rubber_normal.jpg
+
+newmtl Tread_Steer
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 4.9
+Pr 0.93
+Pm 0
+illum 2
+map_Kd electric-bus-treadSteer.jpg
+map_Bump -bm 1 electric-bus-treadSteer_normal.jpg
+
+newmtl Sidewall
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 10
+Pr 0.9
+Pm 0
+illum 2
+map_Kd electric-bus-side.jpg
+map_Bump -bm 1 electric-bus-side_normal.jpg
+
+newmtl Drum
+Kd 0.2314 0.2196 0.2118
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 90
+Pr 0.7
+Pm 0.6
+illum 2
+
+newmtl Tread_Drive
+Kd 1 1 1
+Ka 0 0 0
+Ks 0.5 0.5 0.5
+Ns 2.5
+Pr 0.95
+Pm 0
+illum 2
+map_Kd electric-bus-treadDrive.jpg
+map_Bump -bm 1 electric-bus-treadDrive_normal.jpg
