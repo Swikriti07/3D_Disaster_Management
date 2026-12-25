@@ -8,6 +8,8 @@ public class SmartNPC : MonoBehaviour
     public enum State { Normal, Emergency, Safe }
 
     public Transform[] dailyPoints;   // names starting with "Door" = go inside
+    public Transform startPoint;      // optional: set start and end only
+    public Transform endPoint;
     public VehicleRoute route;        // optional: fills Daily Points for you
     public Transform shelter;
     public Transform hospital;
@@ -25,6 +27,7 @@ public class SmartNPC : MonoBehaviour
     Animator anim;
     Vector3 home;
     int index;
+    int step = 1;
     float thinkTimer, waitTimer;
     bool travelling, waiting, hasTalking;
     Transform currentPoint;
@@ -39,6 +42,7 @@ public class SmartNPC : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
         if (route) dailyPoints = route.Points;
+        ReadStartToEnd();
         if (anim)
         {
             anim.applyRootMotion = false;
@@ -77,7 +81,63 @@ public class SmartNPC : MonoBehaviour
         if (state != State.Normal) return;
         StopActivity();
         agent.stoppingDistance = 0;
+        FindNearestShelter();
         state = State.Emergency;
+    }
+
+    // Takes every point from Start to End, in Hierarchy order
+    void ReadStartToEnd()
+    {
+        if (!startPoint || !endPoint) return;
+        if (!startPoint.parent || startPoint.parent != endPoint.parent)
+        {
+            Debug.LogWarning(name + ": Start and End must be under the same parent");
+            return;
+        }
+
+        int first = startPoint.GetSiblingIndex();
+        int last = endPoint.GetSiblingIndex();
+        int dir = last >= first ? 1 : -1;
+        List<Transform> points = new List<Transform>();
+
+        for (int i = first; i != last + dir; i += dir)
+            points.Add(startPoint.parent.GetChild(i));
+
+        dailyPoints = points.ToArray();
+        index = 0;
+    }
+
+    // Route with Loop unticked: start -> end -> start
+    void NextIndex()
+    {
+        int count = dailyPoints.Length;
+        bool backAndForth = (startPoint && endPoint) || (route && !route.loop);
+        if (backAndForth && count > 1)
+        {
+            if (index + step < 0 || index + step >= count) step = -step;
+            index += step;
+        }
+        else index = (index + 1) % count;
+    }
+
+    // Picks the shortest walk to any object whose name starts with "Shelter"
+    void FindNearestShelter()
+    {
+        float best = float.MaxValue;
+        NavMeshPath path = new NavMeshPath();
+
+        foreach (Transform t in FindObjectsOfType<Transform>())
+        {
+            if (!t.name.StartsWith("Shelter")) continue;
+            if (!agent.CalculatePath(t.position, path) ||
+                path.status != NavMeshPathStatus.PathComplete) continue;
+
+            float length = 0;
+            for (int i = 1; i < path.corners.Length; i++)
+                length += Vector3.Distance(path.corners[i - 1], path.corners[i]);
+
+            if (length < best) { best = length; shelter = t; }
+        }
     }
 
     void DailyLife()
@@ -112,7 +172,7 @@ public class SmartNPC : MonoBehaviour
         if (dailyPoints.Length > 0)
         {
             Transform p = dailyPoints[index];
-            index = (index + 1) % dailyPoints.Length;
+            NextIndex();
 
             NavMeshPath path = new NavMeshPath();
             if (!p)
