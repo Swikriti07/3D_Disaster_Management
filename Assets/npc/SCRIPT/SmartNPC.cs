@@ -8,6 +8,7 @@ public class SmartNPC : MonoBehaviour
     public enum State { Normal, Emergency, Safe }
 
     public Transform[] dailyPoints;   // names starting with "Door" = go inside
+    public VehicleRoute route;        // optional: fills Daily Points for you
     public Transform shelter;
     public Transform hospital;
     [Range(0, 100)] public float health = 100;
@@ -37,6 +38,7 @@ public class SmartNPC : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
+        if (route) dailyPoints = route.Points;
         if (anim)
         {
             anim.applyRootMotion = false;
@@ -93,12 +95,19 @@ public class SmartNPC : MonoBehaviour
         }
 
         if (!Arrived()) return;
-        if (travelling) StartActivity();
+        if (travelling && IsStopPoint()) StartActivity();
         else GoSomewhere();
+    }
+
+    bool IsStopPoint()
+    {
+        return currentPoint &&
+               (currentPoint.name.StartsWith("Stop") || currentPoint.name.StartsWith("Door"));
     }
 
     void GoSomewhere()
     {
+        agent.autoBraking = false;   // don't slow down at pass-through points
         currentPoint = null;
         if (dailyPoints.Length > 0)
         {
@@ -108,8 +117,6 @@ public class SmartNPC : MonoBehaviour
             NavMeshPath path = new NavMeshPath();
             if (!p)
                 Debug.LogWarning(name + ": a Daily Points box is empty");
-            else if (Vector3.Distance(transform.position, p.position) < 3f)
-                Debug.LogWarning(name + ": " + p.name + " is too close, move it further away");
             else if (!NavMesh.SamplePosition(p.position, out NavMeshHit near, 3f, NavMesh.AllAreas)
                      || !agent.CalculatePath(near.position, path)
                      || path.status != NavMeshPathStatus.PathComplete)
@@ -117,6 +124,7 @@ public class SmartNPC : MonoBehaviour
             else
             {
                 currentPoint = p;
+                agent.autoBraking = IsStopPoint();
                 travelling = agent.SetDestination(near.position);
                 Debug.Log(name + " walking to " + p.name);
                 return;
