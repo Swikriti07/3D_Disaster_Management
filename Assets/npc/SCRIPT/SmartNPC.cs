@@ -28,6 +28,7 @@ public class SmartNPC : MonoBehaviour
     Vector3 home;
     int index;
     int step = 1;
+    float blockedTime, ignoreUntil;
     float thinkTimer, waitTimer;
     bool travelling, waiting, hasTalking;
     Transform currentPoint;
@@ -54,7 +55,6 @@ public class SmartNPC : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E)) StartEmergency();   // test key
 
         if (state == State.Normal) DailyLife();
         else if (state == State.Emergency)
@@ -63,11 +63,35 @@ public class SmartNPC : MonoBehaviour
             if (thinkTimer <= 0) { Think(); thinkTimer = 0.5f; }
         }
 
+        StopForVehicles();
+
         if (anim)
         {
             anim.SetFloat("Speed", agent.velocity.magnitude);
             if (hasTalking) anim.SetBool("Talking", partner != null);
         }
+    }
+
+    void StopForVehicles()
+    {
+        bool stop = state != State.Safe && Time.time > ignoreUntil && VehicleAhead();
+        agent.isStopped = stop;
+
+        if (!stop) { blockedTime = 0; return; }
+        agent.velocity = Vector3.zero;
+
+        // don't wait forever behind a parked vehicle
+        blockedTime += Time.deltaTime;
+        if (blockedTime > 6f) ignoreUntil = Time.time + 3f;
+    }
+
+    bool VehicleAhead()
+    {
+        Vector3 look = transform.position + transform.forward * 2.5f;
+        foreach (Collider c in Physics.OverlapSphere(look, 2f))
+            for (Transform t = c.transform; t; t = t.parent)
+                if (t.CompareTag("Vehicle")) return true;
+        return false;
     }
 
     // For a UI button: the rescue team declares an emergency

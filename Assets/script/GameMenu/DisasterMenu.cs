@@ -1,0 +1,120 @@
+using UnityEngine;
+
+public class DisasterMenu : MonoBehaviour
+{
+    public Transform player;              // PlayerArmature
+    public Transform villagePoint;        // flood start
+    public Transform cityPoint;           // earthquake start
+    public Transform hillPoint;           // landslide start
+    public GameObject floodObjects;       // your FloodWarning object
+
+    bool menuOpen = true, showHelp = true;
+    string chosen = "";
+
+    void Start()
+    {
+        if (floodObjects) floodObjects.SetActive(false);
+        Time.timeScale = 0;               // pause while choosing
+    }
+
+    void Update()
+    {
+        if (menuOpen)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
+        if (Input.GetKeyDown(KeyCode.H)) showHelp = !showHelp;
+    }
+
+    void Choose(string disaster, Transform spawn)
+    {
+        chosen = disaster;
+        menuOpen = false;
+        Time.timeScale = 1;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        if (floodObjects) floodObjects.SetActive(disaster == "Flood");
+        if (!player || !spawn) return;
+
+        CharacterController body = player.GetComponent<CharacterController>();
+        if (body) body.enabled = false;   // otherwise the move is ignored
+        player.position = spawn.position;
+        if (body) body.enabled = true;
+    }
+
+    GUIStyle quake, slide, flood, exit, title, panel;
+
+    // Draws a wooden sign with a dark edge and four screws
+    Texture2D Plank(Color colour, int w, int h)
+    {
+        Texture2D t = new Texture2D(w, h);
+        for (int x = 0; x < w; x++)
+            for (int y = 0; y < h; y++)
+            {
+                Color c = colour;
+                if (Mathf.Sin(y * 0.45f + Mathf.Sin(x * 0.03f) * 3f) > 0.93f) c *= 0.9f;
+                if (y < 10 || x < 4 || x > w - 5 || y > h - 4) c = colour * 0.6f;
+
+                Vector2 screw = new Vector2(x < w / 2 ? 18 : w - 19, y < h / 2 ? 24 : h - 17);
+                if (Vector2.Distance(new Vector2(x, y), screw) < 6) c = new Color(0.25f, 0.25f, 0.28f);
+
+                c.a = 1;
+                t.SetPixel(x, y, c);
+            }
+        t.Apply();
+        return t;
+    }
+
+    GUIStyle Sign(Color colour, int w, int h, int fontSize)
+    {
+        GUIStyle style = new GUIStyle(GUI.skin.box);
+        style.normal.background = Plank(colour, w, h);
+        style.hover.background = Plank(Color.Lerp(colour, Color.white, 0.25f), w, h);
+        style.active.background = style.normal.background;
+        style.normal.textColor = style.hover.textColor = style.active.textColor = Color.white;
+        style.border = new RectOffset(0, 0, 0, 0);
+        style.alignment = TextAnchor.MiddleCenter;
+        style.fontStyle = FontStyle.Bold;
+        style.fontSize = fontSize;
+        return style;
+    }
+
+    void MakeStyles()
+    {
+        if (title != null) return;    // only build them once
+        title = Sign(new Color(0.45f, 0.26f, 0.12f), 520, 80, 36);
+        quake = Sign(new Color(0.86f, 0.45f, 0.18f), 440, 90, 38);
+        slide = Sign(new Color(0.38f, 0.60f, 0.22f), 440, 90, 38);
+        flood = Sign(new Color(0.16f, 0.50f, 0.80f), 440, 90, 38);
+        exit  = Sign(new Color(0.75f, 0.22f, 0.18f), 260, 70, 30);
+        panel = Sign(new Color(0.40f, 0.23f, 0.11f), 380, 300, 24);
+    }
+
+    void OnGUI()
+    {
+        MakeStyles();
+        float scale = Screen.height / 720f;
+        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
+        float width = Screen.width / scale;
+        float mid = width / 2;
+
+        if (menuOpen)
+        {
+            GUI.Box(new Rect(mid - 260, 80, 520, 80), "CHOOSE A DISASTER", title);
+            if (GUI.Button(new Rect(mid - 220, 190, 440, 90), "EARTHQUAKE", quake)) Choose("Earthquake", cityPoint);
+            if (GUI.Button(new Rect(mid - 220, 300, 440, 90), "LANDSLIDE", slide)) Choose("Landslide", hillPoint);
+            if (GUI.Button(new Rect(mid - 220, 410, 440, 90), "FLOOD", flood)) Choose("Flood", villagePoint);
+            if (GUI.Button(new Rect(mid - 130, 530, 260, 70), "EXIT", exit)) Application.Quit();
+        }
+        else if (showHelp)
+        {
+            string text = chosen.ToUpper() + " CONTROLS\n\nW A S D  -  Move\nShift  -  Run\n";
+            if (chosen == "Flood") text += "R  -  Rain\nQ  -  Siren\n";
+            text += "H  -  Hide / Show";
+            GUI.Box(new Rect(width - 400, 20, 380, 300), text, panel);
+        }
+    }
+}
