@@ -32,6 +32,7 @@ public class SmartNPC : MonoBehaviour
     float thinkTimer, waitTimer;
     bool travelling, waiting, hasTalking;
     Transform currentPoint;
+    readonly HashSet<Transform> warned = new HashSet<Transform>();
     SmartNPC partner;
 
     void OnEnable() { all.Add(this); }
@@ -67,7 +68,10 @@ public class SmartNPC : MonoBehaviour
 
         if (anim)
         {
-            anim.SetFloat("Speed", agent.velocity.magnitude);
+            float v = agent.velocity.magnitude;
+            bool slowWalk = v > 0.1f && v < 2f;      // 2 = speed of the walk animation
+            anim.SetFloat("Speed", slowWalk ? 2f : (v <= 0.1f ? 0f : v));
+            anim.SetFloat("MotionSpeed", slowWalk ? Mathf.Max(0.5f, v / 2f) : 1f);
             if (hasTalking) anim.SetBool("Talking", partner != null);
         }
     }
@@ -131,11 +135,11 @@ public class SmartNPC : MonoBehaviour
         index = 0;
     }
 
-    // Route with Loop unticked: start -> end -> start
+    // start -> end -> start (a route with Loop ticked goes round instead)
     void NextIndex()
     {
         int count = dailyPoints.Length;
-        bool backAndForth = (startPoint && endPoint) || (route && !route.loop);
+        bool backAndForth = !(route && route.loop);
         if (backAndForth && count > 1)
         {
             if (index + step < 0 || index + step >= count) step = -step;
@@ -200,22 +204,24 @@ public class SmartNPC : MonoBehaviour
 
             NavMeshPath path = new NavMeshPath();
             if (!p)
-                Debug.LogWarning(name + ": a Daily Points box is empty");
+                return;   // empty box: go on to the next point
             else if (!NavMesh.SamplePosition(p.position, out NavMeshHit near, 3f, NavMesh.AllAreas)
                      || !agent.CalculatePath(near.position, path)
                      || path.status != NavMeshPathStatus.PathComplete)
-                Debug.LogWarning(name + ": cannot reach " + p.name + ", put it on the blue road");
+            {
+                if (warned.Add(p))   // say it only once per point
+                    Debug.LogWarning(name + ": cannot reach " + p.name + ", put it on the blue road");
+            }
             else
             {
                 currentPoint = p;
                 agent.autoBraking = IsStopPoint();
                 travelling = agent.SetDestination(near.position);
-                Debug.Log(name + " walking to " + p.name);
-                return;
             }
+            return;   // stay on the route, never wander off it
         }
 
-        // no usable route point: wander near the start position
+        // no route points at all: wander near the start position
         Vector3 random = home + Random.insideUnitSphere * wanderRadius;
         if (NavMesh.SamplePosition(random, out NavMeshHit hit, 5f, NavMesh.AllAreas))
             travelling = agent.SetDestination(hit.position);

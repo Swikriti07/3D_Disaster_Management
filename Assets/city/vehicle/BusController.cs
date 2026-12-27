@@ -14,7 +14,6 @@ public class BusController : MonoBehaviour
 
     [Header("Speed")]
     public float cruiseSpeed = 10f;
-    string lastWhy = "";
     public float cornerSpeed = 4f;
     public float acceleration = 4f;
     public float brakePower = 15f;
@@ -138,13 +137,7 @@ public class BusController : MonoBehaviour
 
     if (crossingBlocked || playerBlocked || vehicleBlocked)
         targetSpeed = 0f;   // actually stop
-
-    // optional debug, only logs when the reason changes
-    string why = "";
-    if (crossingBlocked) why += "CROSSING-OCCUPIED ";
-    if (playerBlocked)   why += "PLAYER-ON-PATH ";
-    if (vehicleBlocked)  why += "VEHICLE-AHEAD ";
-    if (why != lastWhy) { Debug.Log(name + " blocked by: " + (why == "" ? "nothing" : why)); lastWhy = why; }
+    
 
     float rate = targetSpeed < currentSpeed ? brakePower : acceleration;
     currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, rate * Time.deltaTime);

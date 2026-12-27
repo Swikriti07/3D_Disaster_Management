@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class FloodHouse : MonoBehaviour
 {
-    public float collapseRise = 1.5f;   // water rise that destroys this house
+    public Transform water;          // the water object that rises
+    public float touchDepth = 0.3f;  // how far up the house the water must reach
     public float sinkDepth = 3f;
     public float collapseTime = 5f;
 
-    Vector3 startPosition;
-    Quaternion startRotation, fallenRotation;
+    Vector3 startPosition, basePoint;
+    Quaternion startRotation, tilt;
+    Bounds house;
+    Renderer[] waterParts;
     float progress;
     bool collapsing;
 
@@ -15,17 +18,40 @@ public class FloodHouse : MonoBehaviour
     {
         startPosition = transform.position;
         startRotation = transform.rotation;
-        fallenRotation = Quaternion.Euler(Random.Range(-20f, 20f), 0,
-                                          Random.Range(-20f, 20f)) * startRotation;
+        tilt = Quaternion.Euler(Random.Range(-20f, 20f), 0, Random.Range(-20f, 20f));
+
+        Renderer[] parts = GetComponentsInChildren<Renderer>();
+        if (parts.Length == 0 || !water) { enabled = false; return; }
+
+        house = parts[0].bounds;
+        foreach (Renderer r in parts) house.Encapsulate(r.bounds);
+        basePoint = new Vector3(house.center.x, house.min.y, house.center.z);
+
+        waterParts = water.GetComponentsInChildren<Renderer>(true);
     }
 
     void Update()
     {
-        if (FloodWarning.Rise >= collapseRise) collapsing = true;
+        if (!collapsing) collapsing = WaterTouches();
         if (!collapsing || progress >= 1) return;
 
         progress = Mathf.Min(1, progress + Time.deltaTime / collapseTime);
-        transform.position = startPosition + Vector3.down * sinkDepth * progress;
-        transform.rotation = Quaternion.Slerp(startRotation, fallenRotation, progress);
+        Quaternion lean = Quaternion.Slerp(Quaternion.identity, tilt, progress);
+        transform.rotation = lean * startRotation;
+        transform.position = basePoint + lean * (startPosition - basePoint)
+                             + Vector3.down * sinkDepth * progress;
+    }
+
+    bool WaterTouches()
+    {
+        foreach (Renderer w in waterParts)
+        {
+            if (!w.enabled || !w.gameObject.activeInHierarchy) continue;
+            Bounds b = w.bounds;
+            bool overlaps = b.min.x <= house.max.x && b.max.x >= house.min.x &&
+                            b.min.z <= house.max.z && b.max.z >= house.min.z;
+            if (overlaps && b.max.y >= house.min.y + touchDepth) return true;
+        }
+        return false;
     }
 }

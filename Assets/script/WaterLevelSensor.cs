@@ -79,8 +79,7 @@ public class WaterLevelSensor : MonoBehaviour
         GUI.Label(
             new Rect(15, 40, 450, 25),
             "Rain: " +
-            (rain != null && rain.isRaining ? "ON" : "OFF") +
-            " (Press R)"
+            (rain != null && rain.isRaining ? "ON" : "OFF") 
         );
     }
 }

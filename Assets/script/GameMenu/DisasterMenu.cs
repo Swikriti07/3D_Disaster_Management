@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DisasterMenu : MonoBehaviour
 {
@@ -10,6 +11,11 @@ public class DisasterMenu : MonoBehaviour
 
     bool menuOpen = true, showHelp = true;
     string chosen = "";
+
+    void Awake()
+    {
+        SetFlood(false);                  // flood is off until chosen
+    }
 
     void Start()
     {
@@ -26,6 +32,27 @@ public class DisasterMenu : MonoBehaviour
             return;
         }
         if (Input.GetKeyDown(KeyCode.H)) showHelp = !showHelp;
+        if (Input.GetKeyDown(KeyCode.M)) BackToMenu();
+    }
+
+    void BackToMenu()
+    {
+        // Reloading resets everything and shows the menu again
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // Turns every flood script on or off
+    void SetFlood(bool on)
+    {
+        foreach (RainSystem r in FindObjectsOfType<RainSystem>(true))
+        {
+            r.enabled = on;
+            if (!on && r.rainParticles)
+                r.rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+        foreach (FloodController f in FindObjectsOfType<FloodController>(true)) f.enabled = on;
+        foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.enabled = on;
+        foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.enabled = on;
     }
 
     void Choose(string disaster, Transform spawn)
@@ -37,6 +64,7 @@ public class DisasterMenu : MonoBehaviour
         Cursor.visible = false;
 
         if (floodObjects) floodObjects.SetActive(disaster == "Flood");
+        SetFlood(disaster == "Flood");
         if (!player || !spawn) return;
 
         CharacterController body = player.GetComponent<CharacterController>();
@@ -108,12 +136,16 @@ public class DisasterMenu : MonoBehaviour
             if (GUI.Button(new Rect(mid - 220, 300, 440, 90), "LANDSLIDE", slide)) Choose("Landslide", hillPoint);
             if (GUI.Button(new Rect(mid - 220, 410, 440, 90), "FLOOD", flood)) Choose("Flood", villagePoint);
             if (GUI.Button(new Rect(mid - 130, 530, 260, 70), "EXIT", exit)) Application.Quit();
+            return;
         }
-        else if (showHelp)
+
+        if (GUI.Button(new Rect(width - 280, 630, 260, 70), "BACK  (M)", exit)) BackToMenu();
+
+        if (showHelp)
         {
             string text = chosen.ToUpper() + " CONTROLS\n\nW A S D  -  Move\nShift  -  Run\n";
-            if (chosen == "Flood") text += "R  -  Rain\nQ  -  Siren\n";
-            text += "H  -  Hide / Show";
+            if (chosen == "Flood") text += "Q  -  Siren\n";
+            text += "H  -  Hide / Show\nM  -  Menu";
             GUI.Box(new Rect(width - 400, 20, 380, 300), text, panel);
         }
     }
