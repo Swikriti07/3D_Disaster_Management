@@ -58,6 +58,7 @@ public class DisasterMenu : MonoBehaviour
     void Choose(string disaster, Transform spawn)
     {
         chosen = disaster;
+        System.Enum.TryParse(disaster, out SafeZone.Current);   // people pick safe zones for this
         menuOpen = false;
         Time.timeScale = 1;
         Cursor.lockState = CursorLockMode.Locked;
@@ -144,7 +145,7 @@ public class DisasterMenu : MonoBehaviour
         if (showHelp)
         {
             string text = chosen.ToUpper() + " CONTROLS\n\nW A S D  -  Move\nShift  -  Run\n";
-            if (chosen == "Flood") text += "Q  -  Siren\n";
+            text += "Q  -  Siren\n";
             text += "H  -  Hide / Show\nM  -  Menu";
             GUI.Box(new Rect(width - 400, 20, 380, 300), text, panel);
         }

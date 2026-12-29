@@ -10,9 +10,10 @@ public class FloodWarning : MonoBehaviour
     public AudioSource siren;               // optional: made automatically if empty
 
     public float sirenSeconds = 60f;        // siren switches off after this
+    public float longestDelay = 1.5f;         // everybody reacts within this many seconds
 
     public static float Rise { get; private set; }
-    bool sounded;
+    bool sounded, wasHigh;
 
     void Start()
     {
@@ -36,13 +37,15 @@ public class FloodWarning : MonoBehaviour
     {
         Rise = flood.CurrentRise;
 
-        if (!sounded && Rise >= warningRise && Input.GetKeyDown(KeyCode.Q))
+        // Q works at any time during the flood (the menu switches "flood" off otherwise)
+        if (!sounded && flood.enabled && Input.GetKeyDown(KeyCode.Q))
             SoundSiren();
+        if (Rise >= warningRise) wasHigh = true;
 
         // Water has drained: stop the siren and allow it again
-        if (sounded && Rise < warningRise)
+        if (sounded && wasHigh && Rise < warningRise)
         {
-            sounded = false;
+            sounded = wasHigh = false;
             CancelInvoke(nameof(StopSiren));
             StopSiren();
         }
@@ -57,18 +60,20 @@ public class FloodWarning : MonoBehaviour
         foreach (SmartNPC npc in FindObjectsOfType<SmartNPC>())
         {
             float distance = DistanceToRiver(npc.transform.position);
-            if (distance <= villageRange)
-                npc.Invoke(nameof(SmartNPC.StartEmergency), distance * secondsPerMetre);
+            // everyone runs; people near the river react first
+            float delay = Mathf.Min(distance * secondsPerMetre * 0.2f, longestDelay);
+            npc.Invoke(nameof(SmartNPC.StartEmergency), delay);
         }
     }
 
     void StopSiren()
     {
         siren.Stop();
+        sounded = false;   // Q can be pressed again
     }
 
     // A rising and falling wail that repeats every 4 seconds
-    AudioClip MakeSiren()
+    public static AudioClip MakeSiren()
     {
         int rate = 44100;
         float[] samples = new float[rate * 4];
@@ -97,7 +102,7 @@ public class FloodWarning : MonoBehaviour
 
     void OnGUI()
     {
-        if (Rise < warningRise) return;
+        if (Rise < warningRise && !sounded) return;
         string message = sounded ? "Siren sounded: evacuate the riverside!"
                                  : "FLOOD WARNING! Press Q to sound the siren";
         GUI.color = Color.red;

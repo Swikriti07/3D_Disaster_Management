@@ -7,7 +7,9 @@ public class SmartNPC : MonoBehaviour
 {
     public enum State { Normal, Emergency, Safe }
 
-    public Transform[] dailyPoints;   // names starting with "Door" = go inside
+    // Points NPCs stop at, by the start of the name: "Door" = go inside (hidden),
+    // "Home", "Work", "Shop", "Park", "Stop" = stay there for a while
+    public Transform[] dailyPoints;
     public Transform startPoint;      // optional: set start and end only
     public Transform endPoint;
     public VehicleRoute route;        // optional: fills Daily Points for you
@@ -22,7 +24,16 @@ public class SmartNPC : MonoBehaviour
     public float minWait = 3f;
     public float maxWait = 8f;
 
+    [Header("Talking")]
+    public float talkDistance = 3f;     // stop and talk when another NPC is this close
+    public float talkCooldown = 40f;    // seconds before talking again
+
+    [Header("Drawing")]
+    public float drawDistance = 120f;   // further away the NPC still moves but isn't drawn
+    public float shadowDistance = 40f;
+
     static readonly List<SmartNPC> all = new List<SmartNPC>();
+    public static List<SmartNPC> All { get { return all; } }   // vehicles brake for them
     NavMeshAgent agent;
     Animator anim;
     Vector3 home;
@@ -35,6 +46,25 @@ public class SmartNPC : MonoBehaviour
     readonly HashSet<Transform> warned = new HashSet<Transform>();
     SmartNPC partner;
 
+    static readonly int SpeedId = Animator.StringToHash("Speed");
+    static readonly int MotionSpeedId = Animator.StringToHash("MotionSpeed");
+    static readonly int TalkingId = Animator.StringToHash("Talking");
+    static readonly Collider[] nearby = new Collider[128];
+    static readonly RaycastHit[] groundHits = new RaycastHit[32];
+    static Transform[] shelters;
+    float vehicleWait, walkRoundUntil;      // a standing vehicle: wait a little, then walk round it
+    float nextVehicleCheck, nextGroundCheck, nextTalk, nextTalkCheck, nextRoute;
+    float bodyOffset, bodyTarget;       // height of the model relative to this object
+    bool vehicleAhead, resumeRoute, hasGoal;
+    Vector3 goal;
+    SafeZone zone;                      // where it is running to
+    Vector3 spot;                       // its own standing place there
+    float stuckTime, nextSafeTalk;
+    int stuckCount;
+    Renderer[] body;
+    static Camera view;
+    float nextDrawCheck;
+
     void OnEnable() { all.Add(this); }
     void OnDisable() { all.Remove(this); }
 
@@ -43,14 +73,33 @@ public class SmartNPC : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
+        agent.angularSpeed = Mathf.Max(agent.angularSpeed, 240f);   // turn without wide curves
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
+        agent.autoTraverseOffMeshLink = false;   // GoThroughDoor does it at a natural speed
+
+        // spread the slow checks so the NPCs don't all do them in the same frame
+        nextVehicleCheck = Time.time + Random.value * 0.2f;
+        nextGroundCheck = Time.time + Random.value * 0.2f;
+        nextTalkCheck = Time.time + Random.value * 0.5f;
+        nextTalk = Time.time + Random.Range(3f, 10f);
+        bodyOffset = bodyTarget = -agent.baseOffset * transform.lossyScale.y;
         if (route) dailyPoints = route.Points;
         ReadStartToEnd();
+        body = anim ? anim.GetComponentsInChildren<Renderer>() : new Renderer[0];
+        nextDrawCheck = Time.time + Random.value * 0.4f;
         if (anim)
         {
             anim.applyRootMotion = false;
             anim.SetFloat("MotionSpeed", 1f);   // needed by the player's controller
             anim.SetBool("Grounded", true);
             hasTalking = System.Array.Exists(anim.parameters, p => p.name == "Talking");
+
+            // Unity skips the bones of characters no camera has seen yet, which leaves
+            // them in a T-pose. Pose them once now, then go back to the cheaper mode.
+            AnimatorCullingMode culling = anim.cullingMode;
+            anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            anim.Update(0f);
+            anim.cullingMode = culling;
         }
     }
 
@@ -62,27 +111,103 @@ public class SmartNPC : MonoBehaviour
         {
             thinkTimer -= Time.deltaTime;
             if (thinkTimer <= 0) { Think(); thinkTimer = 0.5f; }
+            WatchForStuck();
         }
+        else WaitInSafety();
 
         StopForVehicles();
+        DrawOnlyWhenNear();
+        bool inDoor = agent.isOnOffMeshLink;
+        if (inDoor) GoThroughDoor();
 
         if (anim)
         {
-            float v = agent.velocity.magnitude;
+            float v = inDoor ? agent.speed : agent.velocity.magnitude;
             bool slowWalk = v > 0.1f && v < 2f;      // 2 = speed of the walk animation
-            anim.SetFloat("Speed", slowWalk ? 2f : (v <= 0.1f ? 0f : v));
-            anim.SetFloat("MotionSpeed", slowWalk ? Mathf.Max(0.5f, v / 2f) : 1f);
-            if (hasTalking) anim.SetBool("Talking", partner != null);
+            // the 0.15 blends idle, walk and run instead of switching suddenly
+            anim.SetFloat(SpeedId, slowWalk ? 2f : (v <= 0.1f ? 0f : v), 0.15f, Time.deltaTime);
+            anim.SetFloat(MotionSpeedId, slowWalk ? Mathf.Max(0.5f, v / 2f) : 1f, 0.1f, Time.deltaTime);
+            if (hasTalking) anim.SetBool(TalkingId, partner != null);
         }
+    }
+
+    // Saves drawing people who are too far away to notice
+    void DrawOnlyWhenNear()
+    {
+        if (Time.time < nextDrawCheck) return;
+        nextDrawCheck = Time.time + 0.4f;
+        if (!view) view = Camera.main;
+        if (!view) return;
+        float distance = (view.transform.position - transform.position).sqrMagnitude;
+        bool hide = distance > drawDistance * drawDistance;
+        var shadows = distance < shadowDistance * shadowDistance
+            ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
+        foreach (Renderer r in body)
+        {
+            r.forceRenderingOff = hide;
+            if (r.shadowCastingMode != shadows) r.shadowCastingMode = shadows;
+        }
+    }
+
+    // Doorways of furnished houses are links between the floor inside and the ground outside
+    void GoThroughDoor()
+    {
+        Vector3 end = agent.currentOffMeshLinkData.endPos + Vector3.up * agent.baseOffset * transform.lossyScale.y;
+        Vector3 way = end - transform.position;
+        way.y = 0;
+        if (way.sqrMagnitude > 0.0001f)
+            transform.rotation = Quaternion.RotateTowards(transform.rotation,
+                Quaternion.LookRotation(way), 360f * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, end, agent.speed * Time.deltaTime);
+        if ((transform.position - end).sqrMagnitude < 0.01f) agent.CompleteOffMeshLink();
+    }
+
+    // Keeps the feet on the real ground, whatever height the model was placed at
+    void LateUpdate()
+    {
+        if (!anim || anim.transform == transform) return;
+
+        if (Time.time >= nextGroundCheck)
+        {
+            nextGroundCheck = Time.time + 0.2f;
+            FindGround();
+        }
+        bodyOffset = Mathf.Lerp(bodyOffset, bodyTarget, 10f * Time.deltaTime);
+
+        Vector3 p = anim.transform.position;
+        p.y = transform.position.y + bodyOffset;
+        anim.transform.position = p;
+    }
+
+    void FindGround()
+    {
+        float feet = transform.position.y - agent.baseOffset * transform.lossyScale.y;
+        float best = float.MinValue;
+        Vector3 from = new Vector3(transform.position.x, feet + 0.6f, transform.position.z);
+        int count = Physics.RaycastNonAlloc(from, Vector3.down, groundHits, 1.2f, ~0, QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < count; i++)
+        {
+            Collider c = groundHits[i].collider;
+            if (c.attachedRigidbody || c is CapsuleCollider || c is CharacterController) continue;
+            best = Mathf.Max(best, groundHits[i].point.y);
+        }
+        bodyTarget = (best > float.MinValue ? best : feet) - transform.position.y;
     }
 
     void StopForVehicles()
     {
-        bool stop = state != State.Safe && Time.time > ignoreUntil && VehicleAhead();
+        if (Time.time >= nextVehicleCheck)
+        {
+            nextVehicleCheck = Time.time + 0.2f;
+            vehicleAhead = VehicleAhead();
+            vehicleWait = vehicleAhead ? vehicleWait + 0.2f : 0f;
+            if (vehicleWait > 3f) { walkRoundUntil = Time.time + 6f; vehicleAhead = false; }
+        }
+        bool stop = state != State.Safe && Time.time > ignoreUntil && vehicleAhead;
         agent.isStopped = stop;
 
         if (!stop) { blockedTime = 0; return; }
-        agent.velocity = Vector3.zero;
 
         // don't wait forever behind a parked vehicle
         blockedTime += Time.deltaTime;
@@ -92,9 +217,16 @@ public class SmartNPC : MonoBehaviour
     bool VehicleAhead()
     {
         Vector3 look = transform.position + transform.forward * 2.5f;
-        foreach (Collider c in Physics.OverlapSphere(look, 2f))
-            for (Transform t = c.transform; t; t = t.parent)
-                if (t.CompareTag("Vehicle")) return true;
+        int count = Physics.OverlapSphereNonAlloc(look, 2f, nearby);
+        for (int i = 0; i < count; i++)
+            for (Transform t = nearby[i].transform; t; t = t.parent)
+            {
+                if (!t.CompareTag("Vehicle")) continue;
+                // while walking round a standing vehicle, only one that moves off matters
+                BusController driver = t.GetComponent<BusController>();
+                if (Time.time < walkRoundUntil && driver && driver.Speed < 0.2f) break;
+                return true;
+            }
         return false;
     }
 
@@ -109,8 +241,75 @@ public class SmartNPC : MonoBehaviour
         if (state != State.Normal) return;
         StopActivity();
         agent.stoppingDistance = 0;
-        FindNearestShelter();
+        agent.autoBraking = true;
+        agent.speed = runSpeed;
+        agent.ResetPath();
+        hasGoal = false;
+        if (!FindSafeZone(null)) FindNearestShelter();
         state = State.Emergency;
+    }
+
+    // Runs to the nearest zone made for the current disaster
+    bool FindSafeZone(SafeZone except)
+    {
+        SafeZone found = SafeZone.FindNearest(agent, except, out NavMeshPath path);
+        if (!found) return false;
+        zone = found;
+        shelter = zone.transform;
+        spot = zone.TakeSpot();
+        if (agent.SetPath(path))   // start running at once
+        {
+            goal = shelter.position;
+            hasGoal = true;
+        }
+        return true;
+    }
+
+    // Blocked for two seconds: search again, and after three times try another zone
+    void WatchForStuck()
+    {
+        if (agent.isStopped || agent.isOnOffMeshLink || agent.velocity.sqrMagnitude > 0.25f)
+        {
+            stuckTime = 0;
+            return;
+        }
+        stuckTime += Time.deltaTime;
+        if (stuckTime < 2f) return;
+
+        stuckTime = 0;
+        hasGoal = false;
+        agent.ResetPath();
+        // already among the others in the zone: this is close enough
+        if (zone && Vector3.Distance(transform.position, zone.transform.position) < zone.radius + 2f)
+            state = State.Safe;
+        else if (++stuckCount % 3 == 0) FindSafeZone(zone);
+    }
+
+    // Safe people stand and now and then talk to somebody next to them
+    void WaitInSafety()
+    {
+        if (partner)
+        {
+            Face(partner.transform.position);
+            if (Time.time > nextSafeTalk)
+            {
+                partner.partner = null;
+                partner = null;
+                nextSafeTalk = Time.time + Random.Range(5f, 15f);
+            }
+            return;
+        }
+        if (Time.time < nextSafeTalk) return;
+        nextSafeTalk = Time.time + Random.Range(5f, 15f);
+        foreach (SmartNPC other in all)
+            if (other != this && other.state == State.Safe && !other.partner &&
+                (other.transform.position - transform.position).sqrMagnitude < 9f)
+            {
+                partner = other;
+                other.partner = this;
+                nextSafeTalk = other.nextSafeTalk = Time.time + Random.Range(4f, 8f);
+                return;
+            }
     }
 
     // Takes every point from Start to End, in Hierarchy order
@@ -152,11 +351,15 @@ public class SmartNPC : MonoBehaviour
     void FindNearestShelter()
     {
         float best = float.MaxValue;
-        NavMeshPath path = new NavMeshPath();
+        NavMeshPath path = new NavMeshPath(), bestPath = null;
 
-        foreach (Transform t in FindObjectsOfType<Transform>())
+        // searching the whole scene is slow, so do it once and share the result
+        if (shelters == null || shelters.Length == 0 || !shelters[0])
+            shelters = System.Array.FindAll(FindObjectsOfType<Transform>(), t => t.name.StartsWith("Shelter"));
+
+        foreach (Transform t in shelters)
         {
-            if (!t.name.StartsWith("Shelter")) continue;
+            if (!t) continue;
             if (!agent.CalculatePath(t.position, path) ||
                 path.status != NavMeshPathStatus.PathComplete) continue;
 
@@ -164,7 +367,20 @@ public class SmartNPC : MonoBehaviour
             for (int i = 1; i < path.corners.Length; i++)
                 length += Vector3.Distance(path.corners[i - 1], path.corners[i]);
 
-            if (length < best) { best = length; shelter = t; }
+            if (length < best)
+            {
+                best = length;
+                shelter = t;
+                bestPath = path;
+                path = new NavMeshPath();
+            }
+        }
+
+        // use the route just found, so everyone starts running at once
+        if (bestPath != null && agent.SetPath(bestPath))
+        {
+            goal = shelter.position;
+            hasGoal = true;
         }
     }
 
@@ -177,20 +393,83 @@ public class SmartNPC : MonoBehaviour
         if (waiting)
         {
             if (partner) Face(partner.transform.position);
+            else if (currentPoint && IsPlace(currentPoint.name))
+                Face(transform.position + currentPoint.forward);
             waitTimer -= Time.deltaTime;
             if (waitTimer <= 0) StopActivity();
             return;
         }
 
-        if (!Arrived()) return;
+        if (TryToTalk()) return;
+        if (!Arrived() || Time.time < nextRoute) return;
         if (travelling && IsStopPoint()) StartActivity();
         else GoSomewhere();
     }
 
+    // Two NPCs that meet on their way stop for a short talk, then walk on
+    bool TryToTalk()
+    {
+        if (!travelling || agent.isOnOffMeshLink || Time.time < nextTalk || Time.time < nextTalkCheck) return false;
+        nextTalkCheck = Time.time + 0.5f;
+        if (vehicleAhead) return false;
+
+        foreach (SmartNPC other in all)
+        {
+            if (other == this || other.state != State.Normal || other.waiting || !other.travelling ||
+                other.vehicleAhead || other.agent.isOnOffMeshLink || Time.time < other.nextTalk) continue;
+            if ((other.transform.position - transform.position).sqrMagnitude > talkDistance * talkDistance) continue;
+            if (WallBetween(other)) continue;
+
+            float time = Random.Range(minWait, maxWait) + 2f;
+            BeginTalk(other, time);
+            other.BeginTalk(this, time);
+            return true;
+        }
+        return false;
+    }
+
+    // Stops people talking through the wall of a house
+    bool WallBetween(SmartNPC other)
+    {
+        Vector3 a = anim ? anim.transform.position : transform.position;
+        Vector3 b = other.anim ? other.anim.transform.position : other.transform.position;
+        return Physics.Linecast(a + Vector3.up, b + Vector3.up, out RaycastHit hit, ~0, QueryTriggerInteraction.Ignore)
+               && !hit.transform.IsChildOf(other.transform);
+    }
+
+    void BeginTalk(SmartNPC other, float time)
+    {
+        partner = other;
+        resumeRoute = true;
+        waiting = true;
+        travelling = false;
+        waitTimer = time;
+        nextTalk = Time.time + time + talkCooldown;
+        agent.ResetPath();
+    }
+
     bool IsStopPoint()
     {
-        return currentPoint &&
-               (currentPoint.name.StartsWith("Stop") || currentPoint.name.StartsWith("Door"));
+        if (!currentPoint) return false;
+        string n = currentPoint.name;
+        return n.StartsWith("Stop") || n.StartsWith("Door") || IsPlace(n);
+    }
+
+    // Places for a daily activity. Their blue arrow is the way the NPC faces.
+    static bool IsPlace(string n)
+    {
+        return n.StartsWith("Home") || n.StartsWith("Work") || n.StartsWith("Shop") || n.StartsWith("Park");
+    }
+
+    // How long an activity takes, in seconds
+    float ActivityTime()
+    {
+        string n = currentPoint ? currentPoint.name : "";
+        if (n.StartsWith("Home")) return Random.Range(15f, 45f);
+        if (n.StartsWith("Work")) return Random.Range(15f, 35f);
+        if (n.StartsWith("Park")) return Random.Range(12f, 25f);
+        if (n.StartsWith("Shop")) return Random.Range(8f, 16f);
+        return Random.Range(minWait, maxWait);
     }
 
     void GoSomewhere()
@@ -209,6 +488,7 @@ public class SmartNPC : MonoBehaviour
                      || !agent.CalculatePath(near.position, path)
                      || path.status != NavMeshPathStatus.PathComplete)
             {
+                nextRoute = Time.time + 0.5f;   // don't search for a path every frame
                 if (warned.Add(p))   // say it only once per point
                     Debug.LogWarning(name + ": cannot reach " + p.name + ", put it on the blue road");
             }
@@ -231,13 +511,13 @@ public class SmartNPC : MonoBehaviour
     {
         travelling = false;
         waiting = true;
-        waitTimer = Random.Range(minWait, maxWait);
+        waitTimer = ActivityTime();
         agent.ResetPath();
 
         if (currentPoint && currentPoint.name.StartsWith("Door")) { Show(false); return; }
 
         foreach (SmartNPC other in all)
-            if (other != this && other.waiting && !other.partner && other.Visible() &&
+            if (other != this && other.waiting && !other.partner && other.Visible() && !WallBetween(other) &&
                 Vector3.Distance(transform.position, other.transform.position) < 4f)
             {
                 partner = other;
@@ -251,9 +531,15 @@ public class SmartNPC : MonoBehaviour
     {
         waiting = false;
         travelling = false;
+        bool resume = resumeRoute && currentPoint;
+        resumeRoute = false;
         if (partner) partner.partner = null;
         partner = null;
         Show(true);
+
+        // after a talk, carry on to the point it was walking to
+        if (resume && NavMesh.SamplePosition(currentPoint.position, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            travelling = agent.SetDestination(hit.position);
     }
 
     bool Visible()
@@ -296,18 +582,37 @@ public class SmartNPC : MonoBehaviour
         else if (helpScore > shelterScore)
         {
             agent.speed = runSpeed;
-            agent.SetDestination(patient.transform.position);
+            GoTo(patient.transform.position);
             if (Vector3.Distance(transform.position, patient.transform.position) < 2f)
                 patient.health = 70;
+        }
+        else if (zone)
+        {
+            agent.speed = runSpeed;
+            GoTo(spot);
+            if ((transform.position - spot).sqrMagnitude < 2.5f)   // the pivot is 1 m up
+            {
+                state = State.Safe;
+                agent.ResetPath();
+            }
         }
         else if (shelter)
             MoveTo(shelter, runSpeed);
     }
 
+    // Asks for a new path only when the goal has moved. Asking again and again
+    // restarts the search, and on long trips it would never finish.
+    void GoTo(Vector3 position)
+    {
+        if (hasGoal && (goal - position).sqrMagnitude < 1f && (agent.pathPending || agent.hasPath)) return;
+        goal = position;
+        hasGoal = agent.SetDestination(position);
+    }
+
     void MoveTo(Transform target, float speed)
     {
         agent.speed = speed;
-        agent.SetDestination(target.position);
+        GoTo(target.position);
         if (Vector3.Distance(transform.position, target.position) < 8f)
         {
             state = State.Safe;

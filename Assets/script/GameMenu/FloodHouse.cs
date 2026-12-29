@@ -13,6 +13,7 @@ public class FloodHouse : MonoBehaviour
     Renderer[] waterParts;
     float progress;
     bool collapsing;
+    float nextCheck;
 
     void Start()
     {
@@ -32,7 +33,12 @@ public class FloodHouse : MonoBehaviour
 
     void Update()
     {
-        if (!collapsing) collapsing = WaterTouches();
+        // 254 houses: check the slow-moving water about twice a second, not every frame
+        if (!collapsing && Time.time >= nextCheck)
+        {
+            nextCheck = Time.time + Random.Range(0.4f, 0.6f);
+            collapsing = WaterTouches();
+        }
         if (!collapsing || progress >= 1) return;
 
         progress = Mathf.Min(1, progress + Time.deltaTime / collapseTime);
