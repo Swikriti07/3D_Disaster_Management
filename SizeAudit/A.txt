@@ -1,0 +1,9 @@
+A - archives and source files Unity does not use
+   87.82 MB  Assets/city/vehicle/parking-lot/source/Parking.7z
+   44.89 MB  Assets/SketchHouse/small-house/source/TSI house 3.glb
+   19.27 MB  Assets/city/Apartment+Building_01_fbx/urban+(161).skp
+    2.53 MB  Assets/SketchHouse/shop/Simple+Lowpoly+Coffee+Shop/Simple Lowpoly Coffee Shop.blend
+    0.95 MB  Assets/city/Townhouse+OBJ/Townhouse OBJ/Townhouse.blend
+    0.56 MB  Assets/Atomic Realm/Modular Roads/SOURCE/Low-Poly_Roads_FREE_Mastertexture_source.zip
+    0.27 MB  Assets/Atomic Realm/Modular Roads/SOURCE/Low-Poly_Roads_FREE_Textured_v1.1.1_source.zip
+    0.00 MB  Assets/city/road/parking-lot/source/Parking.7z

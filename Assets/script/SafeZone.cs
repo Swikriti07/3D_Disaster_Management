@@ -16,6 +16,7 @@ public class SafeZone : MonoBehaviour
 
     static readonly List<SafeZone> all = new List<SafeZone>();
     static Bounds[] water;              // where the flood water can be
+    static int waterScene;              // the scene that water belongs to
     static Terrain ground;
 
     readonly List<Vector3> spots = new List<Vector3>();
@@ -101,8 +102,10 @@ public class SafeZone : MonoBehaviour
 
     static bool OverWater(Vector3 p)
     {
-        if (water == null)
+        int scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle;
+        if (water == null || waterScene != scene)
         {
+            waterScene = scene;
             FloodController flood = FindObjectOfType<FloodController>(true);
             water = flood && flood.waterRoot
                 ? System.Array.ConvertAll(flood.waterRoot.GetComponentsInChildren<Renderer>(), r => r.bounds)

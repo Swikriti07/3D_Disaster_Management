@@ -9,6 +9,13 @@ public class DisasterMenu : MonoBehaviour
     public Transform hillPoint;           // landslide start
     public GameObject floodObjects;       // your FloodWarning object
 
+    [Header("Separate scenes (leave empty to stay in this scene)")]
+    public string villageScene = "";      // flood and landslide
+    public string cityScene = "";         // earthquake
+    public string menuScene = "";         // where Back goes
+
+    static string pending = "";           // chosen in another scene, starts after loading
+    bool loading;
     bool menuOpen = true, showHelp = true;
     string chosen = "";
 
@@ -21,6 +28,31 @@ public class DisasterMenu : MonoBehaviour
     {
         if (floodObjects) floodObjects.SetActive(false);
         Time.timeScale = 0;               // pause while choosing
+        DynamicGI.UpdateEnvironment();    // light from the sky: without it shadows are black after a scene change
+
+        string start = pending;
+        pending = "";
+        if (start != "" && IsHere(SceneFor(start))) Choose(start, SpawnFor(start));
+    }
+
+    string SceneFor(string disaster) { return disaster == "Earthquake" ? cityScene : villageScene; }
+
+    Transform SpawnFor(string disaster)
+    {
+        return disaster == "Earthquake" ? cityPoint : disaster == "Landslide" ? hillPoint : villagePoint;
+    }
+
+    static bool IsHere(string scene)
+    {
+        return string.IsNullOrEmpty(scene) || SceneManager.GetActiveScene().name == scene;
+    }
+
+    // Single mode: the old scene is unloaded, so village and city are never both in memory
+    void Load(string scene)
+    {
+        loading = true;
+        Time.timeScale = 1;
+        SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
     }
 
     void Update()
@@ -37,6 +69,10 @@ public class DisasterMenu : MonoBehaviour
 
     void BackToMenu()
     {
+        if (loading) return;
+        pending = "";
+        if (!string.IsNullOrEmpty(menuScene)) { Load(menuScene); return; }
+
         // Reloading resets everything and shows the menu again
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -57,6 +93,14 @@ public class DisasterMenu : MonoBehaviour
 
     void Choose(string disaster, Transform spawn)
     {
+        if (loading) return;
+        if (!IsHere(SceneFor(disaster)))
+        {
+            pending = disaster;
+            Load(SceneFor(disaster));
+            return;
+        }
+
         chosen = disaster;
         System.Enum.TryParse(disaster, out SafeZone.Current);   // people pick safe zones for this
         menuOpen = false;
@@ -129,6 +173,12 @@ public class DisasterMenu : MonoBehaviour
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
         float width = Screen.width / scale;
         float mid = width / 2;
+
+        if (loading)
+        {
+            GUI.Box(new Rect(mid - 260, 310, 520, 80), "LOADING...", title);
+            return;
+        }
 
         if (menuOpen)
         {

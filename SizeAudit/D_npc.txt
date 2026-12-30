@@ -1,0 +1,8 @@
+D - unused characters (NPC, your decision)
+   51.46 MB  Assets/npc/Doctor.fbx
+    1.29 MB  Assets/npc/schoolgirl-in-uniform.fbx
+    1.03 MB  Assets/npc/schoolboy-in-uniform.fbx
+    0.75 MB  Assets/npc/Ch16_nonPBR@Idle.fbx
+    0.36 MB  Assets/npc/Ch17_nonPBR@Walking.fbx
+    0.32 MB  Assets/npc/Ch17_nonPBR@Running.fbx
+    0.00 MB  Assets/npc/NPCAnim.controller

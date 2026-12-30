@@ -1,0 +1,130 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+
+[System.Flags]
+public enum Disaster { None = 0, Flood = 1, Earthquake = 2, Landslide = 4 }
+
+// A place people run to. Tick the disasters it is safe for.
+public class SafeZone : MonoBehaviour
+{
+    public Disaster safeFor = Disaster.Earthquake;
+    public float radius = 9f;           // people spread out inside this circle
+
+    // The disaster chosen in the menu
+    public static Disaster Current = Disaster.None;
+
+    static readonly List<SafeZone> all = new List<SafeZone>();
+    static Bounds[] water;              // where the flood water can be
+    static Terrain ground;
+
+    readonly List<Vector3> spots = new List<Vector3>();
+    int nextSpot;
+
+    void OnEnable() { all.Add(this); }
+    void OnDisable() { all.Remove(this); }
+
+    void Start()
+    {
+        if (!NavMesh.SamplePosition(transform.position, out NavMeshHit centre, 3f, NavMesh.AllAreas)) return;
+
+        // standing places in a spiral, so people don't push each other for one point
+        for (int i = 0; i < 80; i++)
+        {
+            float distance = 1.5f * Mathf.Sqrt(i);
+            if (distance > radius) break;
+            float angle = i * 2.4f;
+            Vector3 p = centre.position + new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)) * distance;
+            if (NavMesh.SamplePosition(p, out NavMeshHit hit, 1f, NavMesh.AllAreas) &&
+                !NavMesh.Raycast(centre.position, hit.position, out _, NavMesh.AllAreas))
+                spots.Add(hit.position);
+        }
+    }
+
+    public Vector3 TakeSpot()
+    {
+        if (spots.Count == 0) return transform.position;
+        return spots[nextSpot++ % spots.Count];
+    }
+
+    // The nearest zone, by walking distance, that suits the current disaster
+    public static SafeZone FindNearest(NavMeshAgent agent, SafeZone except, out NavMeshPath bestPath)
+    {
+        Vector3 from = agent.transform.position;
+        List<SafeZone> suitable = all.FindAll(z => z != except && (z.safeFor & Current) != 0);
+        suitable.Sort((a, b) => (a.transform.position - from).sqrMagnitude
+                     .CompareTo((b.transform.position - from).sqrMagnitude));
+
+        SafeZone best = null;
+        bestPath = null;
+        float bestCost = float.MaxValue;
+        NavMeshPath path = new NavMeshPath();
+
+        foreach (SafeZone z in suitable)
+        {
+            // a walk is never shorter than the straight line, so the rest can't win
+            if (Vector3.Distance(from, z.transform.position) >= bestCost) break;
+            if (!agent.CalculatePath(z.transform.position, path) ||
+                path.status != NavMeshPathStatus.PathComplete) continue;
+
+            float cost = Cost(path.corners);
+            if (cost >= bestCost) continue;
+            bestCost = cost;
+            best = z;
+            bestPath = path;
+            path = new NavMeshPath();
+        }
+        return best;
+    }
+
+    // Length of the walk, counting dangerous parts as longer
+    static float Cost(Vector3[] corners)
+    {
+        float cost = 0;
+        for (int i = 1; i < corners.Length; i++)
+        {
+            float length = Vector3.Distance(corners[i - 1], corners[i]);
+            int pieces = Mathf.Max(1, Mathf.CeilToInt(length / 6f));
+            for (int k = 0; k < pieces; k++)
+                cost += length / pieces *
+                        Danger(Vector3.Lerp(corners[i - 1], corners[i], (k + 0.5f) / pieces));
+        }
+        return cost;
+    }
+
+    static float Danger(Vector3 p)
+    {
+        if (Current == Disaster.Flood && OverWater(p)) return 3f;
+        if (Current == Disaster.Landslide && Slope(p) > 20f) return 4f;
+        return 1f;
+    }
+
+    static bool OverWater(Vector3 p)
+    {
+        if (water == null)
+        {
+            FloodController flood = FindObjectOfType<FloodController>(true);
+            water = flood && flood.waterRoot
+                ? System.Array.ConvertAll(flood.waterRoot.GetComponentsInChildren<Renderer>(), r => r.bounds)
+                : new Bounds[0];
+        }
+        foreach (Bounds b in water)
+            if (p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z) return true;
+        return false;
+    }
+
+    static float Slope(Vector3 p)
+    {
+        if (!ground) ground = Terrain.activeTerrain;
+        if (!ground) return 0;
+        Vector3 local = p - ground.transform.position, size = ground.terrainData.size;
+        return ground.terrainData.GetSteepness(local.x / size.x, local.z / size.z);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = (safeFor & Disaster.Flood) != 0 ? Color.blue
+                     : (safeFor & Disaster.Earthquake) != 0 ? Color.yellow : Color.green;
+        Gizmos.DrawWireSphere(transform.position, radius);
+    }
+}
