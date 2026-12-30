@@ -33,6 +33,8 @@ public class FloodHouse : MonoBehaviour
 
     void Update()
     {
+        if (waterParts == null) { enabled = false; return; }   // nothing to watch, also when switched on again
+
         // 254 houses: check the slow-moving water about twice a second, not every frame
         if (!collapsing && Time.time >= nextCheck)
         {
@@ -46,6 +48,14 @@ public class FloodHouse : MonoBehaviour
         transform.rotation = lean * startRotation;
         transform.position = basePoint + lean * (startPosition - basePoint)
                              + Vector3.down * sinkDepth * progress;
+    }
+
+    // Stands the house up again
+    public void ResetToStart()
+    {
+        if (progress > 0) transform.SetPositionAndRotation(startPosition, startRotation);
+        progress = 0;
+        collapsing = false;
     }
 
     bool WaterTouches()

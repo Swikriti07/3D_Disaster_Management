@@ -13,11 +13,14 @@ public class FloodWarning : MonoBehaviour
     public float longestDelay = 1.5f;         // everybody reacts within this many seconds
 
     public static float Rise { get; private set; }
-    bool sounded, wasHigh;
+    public static bool Sounded { get; private set; }     // shown on the water level panel
+    bool sounded { get { return Sounded; } set { Sounded = value; } }
+    bool wasHigh;
 
     void Start()
     {
         Rise = 0;
+        Sounded = false;
         if (!flood) flood = FindObjectOfType<FloodController>();
         if (!flood)
         {
@@ -64,6 +67,16 @@ public class FloodWarning : MonoBehaviour
             float delay = Mathf.Min(distance * secondsPerMetre * 0.2f, longestDelay);
             npc.Invoke(nameof(SmartNPC.StartEmergency), delay);
         }
+        BusController.EvacuateAll(longestDelay);
+    }
+
+    // Back to the menu: silent, and Q works again next time
+    void OnDisable()
+    {
+        CancelInvoke();
+        if (siren) siren.Stop();
+        sounded = wasHigh = false;
+        Rise = 0;
     }
 
     void StopSiren()
@@ -98,14 +111,5 @@ public class FloodWarning : MonoBehaviour
         foreach (Transform point in riverPoints)
             if (point) nearest = Mathf.Min(nearest, Vector3.Distance(position, point.position));
         return nearest;
-    }
-
-    void OnGUI()
-    {
-        if (Rise < warningRise && !sounded) return;
-        string message = sounded ? "Siren sounded: evacuate the riverside!"
-                                 : "FLOOD WARNING! Press Q to sound the siren";
-        GUI.color = Color.red;
-        GUI.Box(new Rect(Screen.width / 2 - 180, 70, 360, 30), message);
     }
 }

@@ -15,6 +15,7 @@ public class FloodController : MonoBehaviour
     public float maxRise = 3f;
 
     private float baseY;
+    private bool started;
 
     public float CurrentRise =>
         waterRoot.position.y - baseY;
@@ -29,6 +30,16 @@ public class FloodController : MonoBehaviour
         }
 
         baseY = waterRoot.position.y;
+        started = true;
+    }
+
+    // Water back to its normal level
+    public void ResetToStart()
+    {
+        if (!started) return;
+        Vector3 position = waterRoot.position;
+        position.y = baseY;
+        waterRoot.position = position;
     }
 
     void Update()

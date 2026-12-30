@@ -64,6 +64,9 @@ public class SmartNPC : MonoBehaviour
     Renderer[] body;
     static Camera view;
     float nextDrawCheck;
+    Quaternion homeTurn;
+    float healthStart;
+    Transform shelterStart;
 
     void OnEnable() { all.Add(this); }
     void OnDisable() { all.Remove(this); }
@@ -73,6 +76,9 @@ public class SmartNPC : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         anim = GetComponentInChildren<Animator>();
         home = transform.position;
+        homeTurn = transform.rotation;
+        healthStart = health;
+        shelterStart = shelter;
         agent.angularSpeed = Mathf.Max(agent.angularSpeed, 240f);   // turn without wide curves
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
         agent.autoTraverseOffMeshLink = false;   // GoThroughDoor does it at a natural speed
@@ -247,6 +253,29 @@ public class SmartNPC : MonoBehaviour
         hasGoal = false;
         if (!FindSafeZone(null)) FindNearestShelter();
         state = State.Emergency;
+    }
+
+    // Back to the menu: home again, as if nothing had happened
+    public void ResetToStart()
+    {
+        if (!agent) return;
+        CancelInvoke();
+        currentPoint = null;
+        StopActivity();
+        state = State.Normal;
+        health = healthStart;
+        shelter = shelterStart;
+        zone = null;
+        hasGoal = vehicleAhead = false;
+        index = 0;
+        step = 1;
+        stuckCount = 0;
+        stuckTime = blockedTime = vehicleWait = thinkTimer = ignoreUntil = walkRoundUntil = nextRoute = 0;
+        nextTalk = Time.time + Random.Range(3f, 10f);
+        if (agent.isOnOffMeshLink) agent.CompleteOffMeshLink();
+        agent.Warp(home);
+        agent.ResetPath();
+        transform.rotation = homeTurn;
     }
 
     // Runs to the nearest zone made for the current disaster

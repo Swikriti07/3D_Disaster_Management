@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4e7f107eecfb54f9d437eba22093a1, type: 3}
+  m_Name: VillageScene_19
+  m_EditorClassIdentifier: 
+  parts: 33
+  assets:
+  - {fileID: 2800000, guid: 6553b681ac305bb449e2448b3e499ea1, type: 3}
+  - {fileID: 2800000, guid: f949f8b975448e6498f461ea4d5d97ee, type: 3}
+  - {fileID: 2800000, guid: 4eb36b15babc2084597119f1297574d2, type: 3}
+  - {fileID: 2800000, guid: e2edea6fd5e04df4eaa0e1439c8ac93f, type: 3}
+  - {fileID: 2800000, guid: 45d7b039f61624444b0e3d10ad9d7153, type: 3}
+  - {fileID: 2800000, guid: de432f5f54e87114a8c5d5e98369b8fd, type: 3}
+  - {fileID: 2800000, guid: 5bf916c422b013248a2638b210a50e19, type: 3}
+  - {fileID: 2800000, guid: 6bbfdbc59efff6c4fa4216f0883e1412, type: 3}

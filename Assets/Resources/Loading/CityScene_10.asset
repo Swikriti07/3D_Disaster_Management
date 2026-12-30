@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4e7f107eecfb54f9d437eba22093a1, type: 3}
+  m_Name: CityScene_10
+  m_EditorClassIdentifier: 
+  parts: 39
+  assets:
+  - {fileID: 2800000, guid: fbcaea10385462040a79c4950d5f65ed, type: 3}
+  - {fileID: 2800000, guid: 3a25842b279d606418b7b55ca974fc1e, type: 3}
+  - {fileID: 2800000, guid: 65edc9156fcad7c4f9903709678abfdd, type: 3}
+  - {fileID: 2800000, guid: 2c669a96d7386844f88d765597c9a423, type: 3}

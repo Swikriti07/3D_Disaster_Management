@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Disaster menu design</title><style>
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;background:#0d1115;color:#eef2f5;font-family:"Segoe UI",Arial,sans-serif;position:relative}
+.bg{position:absolute;inset:-20px;background:url(landslide.png) center/cover;filter:blur(9px) brightness(.32) saturate(.6)}
+main{position:absolute;inset:0;padding:58px 80px 0}
+h1{font-size:34px;font-weight:600}.sub{color:#a8b5c0;font-size:17px;margin-top:6px}
+.row{display:flex;gap:26px;margin-top:36px}
+.card{width:356px;height:424px;background:rgba(13,18,23,.9);border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.1);transition:transform .2s,border-color .2s}
+.pic{height:200px;background-size:cover;background-position:center;filter:brightness(.72) saturate(.85);transition:filter .2s}
+.t{padding:20px 22px}.t h2{font-size:23px;font-weight:600}.t p{color:#b9c4cd;font-size:15.5px;line-height:1.5;margin-top:9px;height:70px}
+.go{display:inline-block;margin-top:20px;font-size:15px;font-weight:600;color:#d5dde3;border:1px solid rgba(255,255,255,.24);border-radius:5px;padding:9px 20px;transition:.2s}
+.card:hover,.card.on{transform:translateY(-6px);border-color:#e08a3c}.card:hover .pic,.card.on .pic{filter:none}
+.card:hover .go,.card.on .go{background:#e08a3c;border-color:#e08a3c;color:#14181c}
+.row:hover .on:not(:hover){transform:none;border-color:rgba(255,255,255,.1)}
+footer{position:absolute;left:80px;right:80px;bottom:36px;display:flex;justify-content:space-between;align-items:center;color:#93a1ac;font-size:15px}
+.exit{color:#d5dde3;border:1px solid rgba(255,255,255,.24);border-radius:5px;padding:9px 26px;cursor:pointer;transition:.2s}.exit:hover{background:#b93a34;border-color:#b93a34}
+</style></head><body><div class="bg"></div><main><h1>Disaster Simulation</h1><div class="sub">Choose a scenario</div><div class="row">
+<div class="card on"><div class="pic" style="background-image:url(earthquake.png)"></div><div class="t"><h2>Earthquake</h2><p>City. Sound the siren and lead people to open ground, away from buildings.</p><span class="go">Start</span></div></div>
+<div class="card"><div class="pic" style="background-image:url(landslide.png)"></div><div class="t"><h2>Landslide</h2><p>Hillside village. Warn residents and move them away from the steep slopes.</p><span class="go">Start</span></div></div>
+<div class="card"><div class="pic" style="background-image:url(flood.png)"></div><div class="t"><h2>Flood</h2><p>Riverside village. Watch the water level rise in heavy rain and evacuate in time.</p><span class="go">Start</span></div></div>
+</div></main><footer><span>In a scenario: Q siren, H controls, Esc back to this menu</span><span class="exit">Exit</span></footer></body></html>

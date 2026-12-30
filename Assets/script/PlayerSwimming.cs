@@ -81,6 +81,13 @@ public class PlayerSwimming : MonoBehaviour
             animator.SetBool(animSwimming, swimming);
     }
 
+    // The player was moved away from the water
+    public void LeaveWater()
+    {
+        waterContacts = 0;
+        if (isInWater) SetSwimming(false);
+    }
+
     void Update()
     {
         // no jumping while in water

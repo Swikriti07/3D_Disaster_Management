@@ -42,6 +42,13 @@ public class SafeZone : MonoBehaviour
         }
     }
 
+    // Every standing place is free again and no disaster is chosen
+    public static void ResetToStart()
+    {
+        Current = Disaster.None;
+        foreach (SafeZone z in all) z.nextSpot = 0;
+    }
+
     public Vector3 TakeSpot()
     {
         if (spots.Count == 0) return transform.position;
@@ -92,6 +99,46 @@ public class SafeZone : MonoBehaviour
         }
         return cost;
     }
+
+    // How bad a parking place on the road is in this disaster: 0 is safe, 30 or more is not
+    public static float DangerForVehicle(Vector3 p)
+    {
+        float danger = 0;
+        if (Current == Disaster.Flood)
+        {
+            if (OverWater(p)) return 60f;
+            for (int i = 0; i < 4; i++)
+                if (OverWater(p + Quaternion.Euler(0, i * 90, 0) * Vector3.forward * 8f)) danger += 8f;
+        }
+        else if (Current == Disaster.Landslide)
+        {
+            if (Slope(p) > 20f) return 60f;
+            for (int i = 0; i < 8; i++)
+                if (Slope(p + Quaternion.Euler(0, i * 45, 0) * Vector3.forward * 14f) > 25f) danger += 8f;
+        }
+        else if (Current == Disaster.Earthquake)
+        {
+            // walls and roofs can fall: the further from tall things, the better
+            float nearest = 12f;
+            int count = Physics.OverlapSphereNonAlloc(p, 12f, around, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider c = around[i];
+                if (c is TerrainCollider || c.attachedRigidbody || c.bounds.size.y < 4f) continue;
+                if (c.bounds.size.x > 60f || c.bounds.size.z > 60f) continue;      // ground and road pieces
+                Vector3 gap = c.bounds.ClosestPoint(p) - p;
+                gap.y = 0;
+                nearest = Mathf.Min(nearest, gap.magnitude);
+            }
+            danger = (12f - nearest) * 4f;
+        }
+        // leave the meeting places free for people
+        foreach (SafeZone z in all)
+            if ((z.safeFor & Current) != 0 && (z.transform.position - p).magnitude < z.radius + 3f) danger += 25f;
+        return danger;
+    }
+
+    static readonly Collider[] around = new Collider[128];
 
     static float Danger(Vector3 p)
     {

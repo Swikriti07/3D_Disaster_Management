@@ -46,6 +46,9 @@ public class RainSystem : MonoBehaviour
     AudioSource rainSound;               // created by the script
     readonly AudioSource[] thunderSounds = new AudioSource[2];   // two, so claps can overlap
     int nextSound;
+    bool started, fogStart;
+    FogMode fogModeStart;
+    float fogDensityStart;
     RainSystem leader;                   // set when another RainSystem already runs the weather
 
     void Start()
@@ -66,6 +69,9 @@ public class RainSystem : MonoBehaviour
         ambientStart = RenderSettings.ambientIntensity;
         reflectionStart = RenderSettings.reflectionIntensity;
         fogColourStart = RenderSettings.fogColor;
+        fogStart = RenderSettings.fog;
+        fogModeStart = RenderSettings.fogMode;
+        fogDensityStart = RenderSettings.fogDensity;
 
         if (RenderSettings.skybox)
         {
@@ -77,6 +83,24 @@ public class RainSystem : MonoBehaviour
         SetUpClouds();
         SetUpSound();
         SetUpParticles();
+        started = true;
+    }
+
+    // Clear sky, no rain, and the weather begins from the start next time
+    public void ResetToStart()
+    {
+        intensity = 0f;
+        isRaining = false;
+        if (!started) return;
+        timer = darkness = flash = 0f;
+        nextThunder = 3f;
+        UpdateSky();
+        RenderSettings.fog = fogStart;
+        RenderSettings.fogMode = fogModeStart;
+        RenderSettings.fogDensity = fogDensityStart;
+        if (rainSound) rainSound.Stop();
+        foreach (AudioSource s in thunderSounds) if (s) s.Stop();
+        if (rainParticles) rainParticles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
     // A large dome around the camera, showing clouds in front of the normal sky

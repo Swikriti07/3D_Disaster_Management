@@ -16,7 +16,9 @@ public class DisasterMenu : MonoBehaviour
 
     static string pending = "";           // chosen in another scene, starts after loading
     bool loading;
-    bool menuOpen = true, showHelp = true;
+    Vector3 playerStart;
+    Quaternion playerTurn;
+    bool menuOpen = true, showHelp = true, resetting, mouseFree;
     string chosen = "";
 
     void Awake()
@@ -27,6 +29,7 @@ public class DisasterMenu : MonoBehaviour
     void Start()
     {
         if (floodObjects) floodObjects.SetActive(false);
+        if (player) { playerStart = player.position; playerTurn = player.rotation; }
         Time.timeScale = 0;               // pause while choosing
         DynamicGI.UpdateEnvironment();    // light from the sky: without it shadows are black after a scene change
 
@@ -51,20 +54,32 @@ public class DisasterMenu : MonoBehaviour
     void Load(string scene)
     {
         loading = true;
-        Time.timeScale = 1;
-        SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+        SceneLoader.Load(scene, pending == "" ? "Loading" : "Loading " + pending.ToLower() + " scenario");
     }
 
     void Update()
     {
         if (menuOpen)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            if (!mouseFree || Cursor.lockState != CursorLockMode.None) ShowMouse(true);
             return;
         }
+        // holding Alt shows the mouse, so that Back can be clicked while playing
+        bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+        if (alt != mouseFree) ShowMouse(alt);
         if (Input.GetKeyDown(KeyCode.H)) showHelp = !showHelp;
-        if (Input.GetKeyDown(KeyCode.M)) BackToMenu();
+        if (Input.GetKeyDown(KeyCode.M) || Input.GetKeyDown(KeyCode.Escape)) BackToMenu();
+    }
+
+    void ShowMouse(bool show)
+    {
+        mouseFree = show;
+        Cursor.lockState = show ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.visible = show;
+        StarterAssets.StarterAssetsInputs input = player ? player.GetComponent<StarterAssets.StarterAssetsInputs>() : null;
+        if (!input) return;
+        input.cursorInputForLook = !show;          // the view stands still while pointing
+        if (show) input.look = Vector2.zero;
     }
 
     void BackToMenu()
@@ -73,8 +88,46 @@ public class DisasterMenu : MonoBehaviour
         pending = "";
         if (!string.IsNullOrEmpty(menuScene)) { Load(menuScene); return; }
 
-        // Reloading resets everything and shows the menu again
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        // The menu shows in this very frame. Everything is then put back where it started,
+        // which takes a moment instead of the many seconds of loading the scene again.
+        menuOpen = true;
+        chosen = "";
+        System.Array.Clear(lit, 0, lit.Length);
+        Time.timeScale = 0;
+        StartCoroutine(PutBack());
+    }
+
+    System.Collections.IEnumerator PutBack()
+    {
+        resetting = true;
+        yield return null;                 // the menu is on the screen now
+        foreach (EmergencySiren s in FindObjectsOfType<EmergencySiren>(true)) s.ResetToStart();
+        foreach (FloodController f in FindObjectsOfType<FloodController>(true)) f.ResetToStart();
+        foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.ResetToStart();
+        foreach (RainSystem r in FindObjectsOfType<RainSystem>(true)) r.ResetToStart();
+        foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.ResetToStart();
+        SetFlood(false);
+        if (floodObjects) floodObjects.SetActive(false);
+        SafeZone.ResetToStart();
+        yield return null;
+        foreach (BusController v in BusController.AllVehicles.ToArray()) v.ResetToStart();
+        foreach (SmartNPC n in SmartNPC.All.ToArray()) n.ResetToStart();
+        if (player)
+        {
+            MovePlayer(playerStart);
+            player.rotation = playerTurn;
+            PlayerSwimming swim = player.GetComponent<PlayerSwimming>();
+            if (swim) swim.LeaveWater();
+        }
+        resetting = false;
+    }
+
+    void MovePlayer(Vector3 to)
+    {
+        CharacterController body = player.GetComponent<CharacterController>();
+        if (body) body.enabled = false;   // otherwise the move is ignored
+        player.position = to;
+        if (body) body.enabled = true;
     }
 
     // Turns every flood script on or off
@@ -89,11 +142,12 @@ public class DisasterMenu : MonoBehaviour
         foreach (FloodController f in FindObjectsOfType<FloodController>(true)) f.enabled = on;
         foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.enabled = on;
         foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.enabled = on;
+        foreach (FloodWarning w in FindObjectsOfType<FloodWarning>(true)) w.enabled = on;   // off = siren silent
     }
 
     void Choose(string disaster, Transform spawn)
     {
-        if (loading) return;
+        if (loading || resetting) return;
         if (!IsHere(SceneFor(disaster)))
         {
             pending = disaster;
@@ -104,100 +158,124 @@ public class DisasterMenu : MonoBehaviour
         chosen = disaster;
         System.Enum.TryParse(disaster, out SafeZone.Current);   // people pick safe zones for this
         menuOpen = false;
+        System.Array.Clear(lit, 0, lit.Length);
         Time.timeScale = 1;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        ShowMouse(false);
 
         if (floodObjects) floodObjects.SetActive(disaster == "Flood");
         SetFlood(disaster == "Flood");
         if (!player || !spawn) return;
 
-        CharacterController body = player.GetComponent<CharacterController>();
-        if (body) body.enabled = false;   // otherwise the move is ignored
-        player.position = spawn.position;
-        if (body) body.enabled = true;
+        MovePlayer(spawn.position);
     }
 
-    GUIStyle quake, slide, flood, exit, title, panel;
-
-    // Draws a wooden sign with a dark edge and four screws
-    Texture2D Plank(Color colour, int w, int h)
+    // ---------- What is drawn ----------
+    readonly string[] names = { "Earthquake", "Landslide", "Flood" };
+    readonly string[] texts =
     {
-        Texture2D t = new Texture2D(w, h);
-        for (int x = 0; x < w; x++)
-            for (int y = 0; y < h; y++)
-            {
-                Color c = colour;
-                if (Mathf.Sin(y * 0.45f + Mathf.Sin(x * 0.03f) * 3f) > 0.93f) c *= 0.9f;
-                if (y < 10 || x < 4 || x > w - 5 || y > h - 4) c = colour * 0.6f;
+        "City. Sound the siren and lead people to open ground, away from buildings.",
+        "Hillside village. Warn residents and move them away from the steep slopes.",
+        "Riverside village. Watch the water level rise in heavy rain and evacuate in time."
+    };
+    readonly float[] lit = new float[5];      // how far each hover effect is: 3 cards, Exit, Back
+    Texture2D[] pictures;
+    Texture2D background;
 
-                Vector2 screw = new Vector2(x < w / 2 ? 18 : w - 19, y < h / 2 ? 24 : h - 17);
-                if (Vector2.Distance(new Vector2(x, y), screw) < 6) c = new Color(0.25f, 0.25f, 0.28f);
-
-                c.a = 1;
-                t.SetPixel(x, y, c);
-            }
-        t.Apply();
-        return t;
-    }
-
-    GUIStyle Sign(Color colour, int w, int h, int fontSize)
+    // Moves the hover effect smoothly, also while the game is paused
+    float Hover(int i, Rect area, bool allowed = true)
     {
-        GUIStyle style = new GUIStyle(GUI.skin.box);
-        style.normal.background = Plank(colour, w, h);
-        style.hover.background = Plank(Color.Lerp(colour, Color.white, 0.25f), w, h);
-        style.active.background = style.normal.background;
-        style.normal.textColor = style.hover.textColor = style.active.textColor = Color.white;
-        style.border = new RectOffset(0, 0, 0, 0);
-        style.alignment = TextAnchor.MiddleCenter;
-        style.fontStyle = FontStyle.Bold;
-        style.fontSize = fontSize;
-        return style;
-    }
-
-    void MakeStyles()
-    {
-        if (title != null) return;    // only build them once
-        title = Sign(new Color(0.45f, 0.26f, 0.12f), 520, 80, 36);
-        quake = Sign(new Color(0.86f, 0.45f, 0.18f), 440, 90, 38);
-        slide = Sign(new Color(0.38f, 0.60f, 0.22f), 440, 90, 38);
-        flood = Sign(new Color(0.16f, 0.50f, 0.80f), 440, 90, 38);
-        exit  = Sign(new Color(0.75f, 0.22f, 0.18f), 260, 70, 30);
-        panel = Sign(new Color(0.40f, 0.23f, 0.11f), 380, 300, 24);
+        if (Event.current.type == EventType.Repaint)
+            lit[i] = Mathf.MoveTowards(lit[i], allowed && area.Contains(Event.current.mousePosition) ? 1 : 0,
+                                       Time.unscaledDeltaTime * 6f);
+        return Mathf.SmoothStep(0, 1, lit[i]);
     }
 
     void OnGUI()
     {
-        MakeStyles();
-        float scale = Screen.height / 720f;
-        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-        float width = Screen.width / scale;
-        float mid = width / 2;
+        if (loading || SceneLoader.Busy) return;     // SceneLoader draws the progress bar
+        float width = HudStyle.Begin();
+        if (menuOpen) DrawMenu(width);
+        else DrawControls(width);
+    }
 
-        if (loading)
+    void DrawMenu(float width)
+    {
+        if (pictures == null)
         {
-            GUI.Box(new Rect(mid - 260, 310, 520, 80), "LOADING...", title);
-            return;
+            pictures = System.Array.ConvertAll(names, n => Resources.Load<Texture2D>("Menu/" + n.ToLower()));
+            background = Resources.Load<Texture2D>("Menu/background");
+        }
+        HudStyle.Box(new Rect(0, 0, width, 720), new Color(0.05f, 0.06f, 0.08f));
+        if (background) GUI.DrawTexture(new Rect(0, 0, width, 720), background, ScaleMode.ScaleAndCrop);
+
+        float all = Mathf.Min(1120, width - 48), left = (width - all) / 2;
+        const float Gap = 26, Height = 424;
+        float card = (all - 2 * Gap) / 3;
+
+        HudStyle.Label(new Rect(left, 56, all, 46), "Disaster Simulation", 34, HudStyle.Text, TextAnchor.MiddleLeft, true);
+        HudStyle.Label(new Rect(left, 106, all, 28), "Choose a scenario", 17, HudStyle.Soft);
+
+        for (int i = 0; i < names.Length; i++)
+        {
+            Rect place = new Rect(left + i * (card + Gap), 168, card, Height);
+            float on = Hover(i, place);
+            Rect a = place;
+            a.y -= 6 * on;
+
+            HudStyle.Box(a, new Color(0.05f, 0.07f, 0.09f, 0.92f), 8);
+            if (pictures[i])
+            {
+                float shade = Mathf.Lerp(0.62f, 1f, on);
+                Rect view = new Rect(a.x, a.y, a.width, 200);
+                // show the middle of the picture when the card is narrower than it
+                float part = Mathf.Min(1, view.width / view.height * pictures[i].height / pictures[i].width);
+                GUI.color = new Color(shade, shade, shade);
+                GUI.DrawTextureWithTexCoords(view, pictures[i], new Rect((1 - part) / 2, 0, part, 1));
+                GUI.color = Color.white;
+            }
+            HudStyle.Outline(a, Color.Lerp(new Color(1, 1, 1, 0.12f), HudStyle.Accent, on), 8, 1 + on);
+            HudStyle.Label(new Rect(a.x + 22, a.y + 216, card - 44, 32), names[i], 23, HudStyle.Text, TextAnchor.MiddleLeft, true);
+            HudStyle.Label(new Rect(a.x + 22, a.y + 254, card - 44, 84), texts[i], 15, HudStyle.Soft, TextAnchor.UpperLeft, false, true);
+            HudStyle.Button(new Rect(a.x + 22, a.y + 352, 84, 40), "Start", on, HudStyle.Accent);
+
+            if (GUI.Button(place, GUIContent.none, GUIStyle.none)) Choose(names[i], SpawnFor(names[i]));
         }
 
-        if (menuOpen)
-        {
-            GUI.Box(new Rect(mid - 260, 80, 520, 80), "CHOOSE A DISASTER", title);
-            if (GUI.Button(new Rect(mid - 220, 190, 440, 90), "EARTHQUAKE", quake)) Choose("Earthquake", cityPoint);
-            if (GUI.Button(new Rect(mid - 220, 300, 440, 90), "LANDSLIDE", slide)) Choose("Landslide", hillPoint);
-            if (GUI.Button(new Rect(mid - 220, 410, 440, 90), "FLOOD", flood)) Choose("Flood", villagePoint);
-            if (GUI.Button(new Rect(mid - 130, 530, 260, 70), "EXIT", exit)) Application.Quit();
-            return;
-        }
+        HudStyle.Label(new Rect(left, 644, all - 120, 40), "In a scenario: Q siren, H controls, Esc back to this menu", 15, HudStyle.Soft);
+        Rect exit = new Rect(left + all - 90, 644, 90, 40);
+        HudStyle.Button(exit, "Exit", Hover(3, exit), HudStyle.Danger);
+        if (GUI.Button(exit, GUIContent.none, GUIStyle.none)) Quit();
+    }
 
-        if (GUI.Button(new Rect(width - 280, 630, 260, 70), "BACK  (M)", exit)) BackToMenu();
+    void DrawControls(float width)
+    {
+        Rect back = new Rect(width - 136, 664, 120, 40);
+        HudStyle.Box(back, HudStyle.Panel, 5);
+        HudStyle.Button(back, "Back  (Esc)", Hover(4, back, mouseFree), HudStyle.Accent);
+        if (GUI.Button(back, GUIContent.none, GUIStyle.none)) { BackToMenu(); return; }
+        if (!showHelp) return;
 
-        if (showHelp)
+        const float W = 232, Row = 25;
+        float x = width - W - 16, y = 16;
+        HudStyle.Box(new Rect(x, y, W, 52 + keys.Length * Row), HudStyle.Panel, 8);
+        HudStyle.Label(new Rect(x + 18, y + 10, W - 36, 24), chosen.ToUpper() + " CONTROLS", 13, HudStyle.Soft, TextAnchor.MiddleLeft, true);
+        for (int i = 0; i < keys.Length; i++)
         {
-            string text = chosen.ToUpper() + " CONTROLS\n\nW A S D  -  Move\nShift  -  Run\n";
-            text += "Q  -  Siren\n";
-            text += "H  -  Hide / Show\nM  -  Menu";
-            GUI.Box(new Rect(width - 400, 20, 380, 300), text, panel);
+            float at = y + 40 + i * Row;
+            HudStyle.Label(new Rect(x + 18, at, 80, Row), keys[i], 14, HudStyle.Accent, TextAnchor.MiddleLeft, true);
+            HudStyle.Label(new Rect(x + 98, at, W - 110, Row), actions[i], 14, HudStyle.Text);
         }
+    }
+
+    readonly string[] keys = { "W A S D", "Shift", "Q", "H", "Hold Alt", "Esc or M" };
+    readonly string[] actions = { "Move", "Run", "Siren", "Show or hide this", "Show the mouse", "Back to the menu" };
+
+    void Quit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;     // in the Editor, Exit ends Play mode
+#else
+        Application.Quit();
+#endif
     }
 }

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4e7f107eecfb54f9d437eba22093a1, type: 3}
+  m_Name: VillageScene_28
+  m_EditorClassIdentifier: 
+  parts: 33
+  assets:
+  - {fileID: 3159532613942306413, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: 7353379482821210669, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: 2602260105183876147, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: -702704270519813229, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: 7492579145160630391, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: 5298603372238748305, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: -2439520743455667831, guid: b04234a25998aa04c9b78707862a79d5, type: 3}
+  - {fileID: -920022381935374764, guid: d03d9bc4ed399bf49a70319348155166, type: 2}
+  - {fileID: -6864616482506172889, guid: d03d9bc4ed399bf49a70319348155166, type: 2}
+  - {fileID: -2228417370725966487, guid: c60b26e52b4bec24780fbb73508c2ab7, type: 3}
+  - {fileID: -5447796295814464997, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: -8263775077251763642, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}
+  - {fileID: -2686640606439892146, guid: 5a4c9cbcf9d29a44489d32ce58da2595, type: 3}

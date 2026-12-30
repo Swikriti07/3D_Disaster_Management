@@ -74,6 +74,11 @@ public class BusController : MonoBehaviour
     float nextCheck, nextDraw;
     readonly List<Renderer> bigParts = new List<Renderer>(), smallParts = new List<Renderer>();
     int drawLevel = -1;
+    Vector3 startPosition;
+    float startYaw;
+    bool evacuating;
+    Vector3 safePlace;                                      // where it will stand after the siren
+    bool hasSafePlace;
 
     public float Speed { get { return currentSpeed; } }
     public float SteerAngle { get { return steer; } }
@@ -122,6 +127,27 @@ public class BusController : MonoBehaviour
         CheckGround(true);
         if (hasGround)
             transform.position = new Vector3(transform.position.x, groundPoint.y - wheels.Bottom, transform.position.z);
+        startPosition = transform.position;
+        startYaw = yaw;
+    }
+
+    // Back to the menu: standing where it was at the beginning
+    public void ResetToStart()
+    {
+        CancelInvoke();
+        evacuating = hasSafePlace = false;
+        if (wheels == null) return;
+        yaw = startYaw;
+        transform.SetPositionAndRotation(startPosition, Quaternion.Euler(0f, yaw, 0f));
+        currentSpeed = steer = lean = sidestep = wantedSidestep = standing = parkedAt = 0f;
+        safeSpeed = crossingSpeedLimit = zoneSpeedLimit = Mathf.Infinity;
+        crossingAhead = null;
+        waitingFor = null;
+        headOn = false;
+        smoothNormal = Vector3.up;
+        BuildPath();
+        parked = path.Count < 2;
+        CheckGround(true);
     }
 
     // ---------- Size, wheels and colliders ----------
@@ -263,7 +289,7 @@ public class BusController : MonoBehaviour
 
         if (parked)
         {
-            if (path.Count > 1 && driveBack && Time.time > parkedAt + parkSeconds) TurnRoundUnseen();
+            if (path.Count > 1 && driveBack && !hasSafePlace && Time.time > parkedAt + parkSeconds) TurnRoundUnseen();
             return;
         }
 
@@ -290,7 +316,10 @@ public class BusController : MonoBehaviour
         standing = currentSpeed < 0.1f ? standing + dt : 0f;
 
         // two vehicles nose to nose with no room to pass: turn back
-        if (headOn && standing > 10f && !loop && driveBack) { TurnRoundUnseen(); return; }
+        if (headOn && standing > 10f && !loop && driveBack && !route.loop) { TurnRoundUnseen(); return; }
+
+        // no way past a parked vehicle: it stands safely behind it
+        if (evacuating && hasSafePlace && standing > 15f && waitingFor && waitingFor.parked) { Park(); return; }
 
         Move(dt);
     }
@@ -384,6 +413,93 @@ public class BusController : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
         steer = sidestep = wantedSidestep = standing = 0f;
         parked = headOn = false;
+        if (evacuating) DriveToSafety();
+    }
+
+    // ---------- After the siren ----------
+    // Every vehicle drives on along its own road to a safe place and stays there
+    public static void EvacuateAll(float longestDelay)
+    {
+        foreach (BusController v in AllVehicles)
+        {
+            if (v.evacuating || v.path.Count < 2) continue;
+            v.evacuating = true;
+            v.Invoke("DriveToSafety", Random.Range(0.2f, longestDelay));
+        }
+    }
+
+    // Looks along the road ahead for the best place to stop, and ends the route there
+    void DriveToSafety()
+    {
+        hasSafePlace = false;
+        if (path.Count < 2) return;
+        // at the end of its road: good enough to stay, otherwise it drives back first
+        if (parked && (!driveBack || SafeZone.DangerForVehicle(transform.position) < 20f))
+        {
+            safePlace = transform.position;
+            hasSafePlace = true;
+            return;
+        }
+        if (parked) return;                                 // TurnRoundUnseen calls this again
+
+        const float Step = 3f, Furthest = 320f;
+        float room = currentSpeed * currentSpeed / (2f * gentleBraking) + halfLength + 5f;
+        int bestIndex = -1, i = index;
+        Vector3 from = Vector3.Lerp(path[i], path[Next(i)], along), best = from;
+        float driven = 0f, next = room, bestCost = Mathf.Infinity;
+        for (int k = 0; k < path.Count && driven < Furthest; k++)
+        {
+            if (!loop && i >= path.Count - 1) break;
+            Vector3 to = path[Next(i)];
+            float length = Flat(to - from).magnitude;
+            while (next <= driven + length && next < Furthest)
+            {
+                Vector3 p = Vector3.Lerp(from, to, length > 0f ? (next - driven) / length : 0f);
+                // a safe place nearby is better than a perfect one far away
+                float cost = next * 0.12f + ParkingCost(p, Flat(to - path[i]).normalized);
+                if (cost < bestCost) { bestCost = cost; best = p; bestIndex = i; }
+                next += Step;
+            }
+            driven += length;
+            from = to;
+            i = Next(i);
+        }
+        if (bestIndex < 0) return;                          // the road ends here: Park() does the rest
+
+        List<Vector3> way = new List<Vector3>();
+        for (i = index; ; i = Next(i))
+        {
+            way.Add(path[i]);
+            if (i == bestIndex && way.Count > 0 && (i != index || Ahead(best))) break;
+            if (way.Count > path.Count) break;
+        }
+        if (Flat(best - way[way.Count - 1]).magnitude < 0.3f && way.Count > 1) way.RemoveAt(way.Count - 1);
+        way.Add(best);
+        path.Clear();
+        path.AddRange(way);
+        loop = false;
+        index = 0;
+        safePlace = best;
+        hasSafePlace = true;
+    }
+
+    // The stopping place is in front of the vehicle on this same piece of road
+    bool Ahead(Vector3 p) { return Project(path[index], path[Next(index)], p) >= along; }
+
+    float ParkingCost(Vector3 p, Vector3 dir)
+    {
+        float cost = SafeZone.DangerForVehicle(p);
+        foreach (CrossingZone c in CrossingZone.All)        // not on a zebra crossing
+            if (Flat(c.transform.position - p).magnitude < halfLength + 6f) cost += 60f;
+        foreach (BusController v in AllVehicles)
+        {
+            if (v == this) continue;
+            // not where another one stands or is going to stand
+            if (!v.hasSafePlace && !v.parked) continue;
+            Vector3 there = v.parked ? v.transform.position : v.safePlace;
+            if (Mathf.Abs(there.y - p.y) < 4f && Flat(there - p).magnitude < halfLength + v.halfLength + 4f) cost += 200f;
+        }
+        return cost;
     }
 
     // ---------- Reading the route ----------
@@ -476,7 +592,7 @@ public class BusController : MonoBehaviour
             float reach = v.halfLength;
             if (!goRound && !first && facing < 0.9f) reach += v.currentSpeed * 1.3f + 1f;
 
-            if (Meet(centre - fwd * v.halfLength, centre + fwd * reach, v.halfWidth, goRound, ref wish))
+            if (Meet(centre - fwd * v.halfLength, centre + fwd * reach, v.halfWidth, goRound, ref wish, v.parked))
             {
                 waitingFor = v;
                 if (!v.parked && facing < -0.5f) headOn = true;
@@ -492,7 +608,7 @@ public class BusController : MonoBehaviour
     }
 
     // Something lies between points a and b. Returns true if this vehicle has to slow down for it.
-    bool Meet(Vector3 a, Vector3 b, float otherHalfWidth, bool goRound, ref float wish)
+    bool Meet(Vector3 a, Vector3 b, float otherHalfWidth, bool goRound, ref float wish, bool standsThere = false)
     {
         Vector3 middle = (a + b) / 2f;
         float far = ahead.Count * SampleStep + halfLength + Flat(b - a).magnitude;
@@ -513,6 +629,8 @@ public class BusController : MonoBehaviour
             {
                 // keep left for oncoming traffic, unless it is already on that side
                 float direction = side > 0.4f ? -1f : 1f;
+                // one parked at the kerb is passed on the road side
+                if (standsThere && laneOffset > 0f) direction = -1f;
                 float room = need + 0.7f - Mathf.Abs(side);
                 float target = sidestep + direction * room;
                 if (Mathf.Abs(target) > Mathf.Abs(wish)) wish = target;
