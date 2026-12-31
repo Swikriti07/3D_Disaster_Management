@@ -414,6 +414,7 @@ public static partial class SceneSplitter
             GameObject g = GameObject.Find(n);
             if (g) { g.SetActive(false); off.Add(g); }
         }
+        if (!city) Log(WalkAreaBuilder.Build());
         s.navMeshData = null;                                    // the old data belongs to SampleScene
         s.BuildNavMesh();
         foreach (GameObject g in off) g.SetActive(true);

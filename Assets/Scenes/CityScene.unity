@@ -248948,7 +248948,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45d9a359e329b654780c1c00ae2ab1d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sirenSeconds: 60
+  sirenSeconds: 8
   longestDelay: 1.5
 --- !u!4 &2019446214
 Transform:

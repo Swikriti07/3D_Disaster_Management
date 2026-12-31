@@ -9,7 +9,7 @@ public class FloodWarning : MonoBehaviour
     public float secondsPerMetre = 0.15f;   // further from river = leaves later
     public AudioSource siren;               // optional: made automatically if empty
 
-    public float sirenSeconds = 60f;        // siren switches off after this
+    public float sirenSeconds = 8f;        // siren switches off after this
     public float longestDelay = 1.5f;         // everybody reacts within this many seconds
 
     public static float Rise { get; private set; }

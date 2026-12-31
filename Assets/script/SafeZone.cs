@@ -17,6 +17,7 @@ public class SafeZone : MonoBehaviour
     static readonly List<SafeZone> all = new List<SafeZone>();
     static Bounds[] water;              // where the flood water can be
     static int waterScene;              // the scene that water belongs to
+    static FloodSurface river;          // knows where its flood spreads
     static Terrain ground;
 
     readonly List<Vector3> spots = new List<Vector3>();
@@ -153,11 +154,14 @@ public class SafeZone : MonoBehaviour
         if (water == null || waterScene != scene)
         {
             waterScene = scene;
+            river = FindObjectOfType<FloodSurface>(true);
             FloodController flood = FindObjectOfType<FloodController>(true);
             water = flood && flood.waterRoot
                 ? System.Array.ConvertAll(flood.waterRoot.GetComponentsInChildren<Renderer>(), r => r.bounds)
                 : new Bounds[0];
         }
+        float level, land;
+        if (river && river.Ready && river.Sample(p, 1.9f, out level, out land) && level > land + 0.05f) return true;
         foreach (Bounds b in water)
             if (p.x > b.min.x && p.x < b.max.x && p.z > b.min.z && p.z < b.max.z) return true;
         return false;

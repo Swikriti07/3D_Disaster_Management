@@ -17,7 +17,6 @@ public class SceneLoader : MonoBehaviour
     float target, shown;
     string label;
     Texture2D white;
-    GUIStyle text;
     readonly List<SceneAssets> keep = new List<SceneAssets>();   // holds the files until the scene uses them
     ThreadPriority priority;
     int uploadTime, uploadBuffer;
@@ -99,19 +98,13 @@ public class SceneLoader : MonoBehaviour
             white = new Texture2D(1, 1);
             white.SetPixel(0, 0, Color.white);
             white.Apply();
-            text = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleLeft };
-            text.normal.textColor = new Color(0.9f, 0.92f, 0.94f);
         }
         GUI.depth = -100;                        // in front of every other menu
-        float scale = Screen.height / 720f;
-        GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-        float width = Screen.width / scale, bar = Mathf.Min(640, width - 80), x = (width - bar) / 2;
+        float width = HudStyle.Begin(), bar = Mathf.Min(640, width - 80), x = (width - bar) / 2;
 
         Fill(new Rect(0, 0, width, 720), new Color(0.05f, 0.06f, 0.08f));
-        text.alignment = TextAnchor.MiddleLeft;
-        GUI.Label(new Rect(x, 330, bar, 32), label, text);
-        text.alignment = TextAnchor.MiddleRight;
-        GUI.Label(new Rect(x, 330, bar, 32), Mathf.RoundToInt(shown * 100) + "%", text);
+        HudStyle.Label(new Rect(x, 330, bar, 32), label, 22, HudStyle.Text);
+        HudStyle.Label(new Rect(x, 330, bar, 32), Mathf.RoundToInt(shown * 100) + "%", 22, HudStyle.Text, TextAnchor.MiddleRight);
         Fill(new Rect(x, 370, bar, 6), new Color(1, 1, 1, 0.12f));
         Fill(new Rect(x, 370, bar * shown, 6), new Color(0.88f, 0.55f, 0.2f));
     }

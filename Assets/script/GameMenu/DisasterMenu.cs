@@ -104,6 +104,9 @@ public class DisasterMenu : MonoBehaviour
         foreach (EmergencySiren s in FindObjectsOfType<EmergencySiren>(true)) s.ResetToStart();
         foreach (FloodController f in FindObjectsOfType<FloodController>(true)) f.ResetToStart();
         foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.ResetToStart();
+        foreach (FloodDebris d in FindObjectsOfType<FloodDebris>(true)) d.ResetToStart();
+        foreach (BreakableHouse b in FindObjectsOfType<BreakableHouse>(true)) b.ResetToStart();
+        foreach (FloodPeople p in FindObjectsOfType<FloodPeople>(true)) p.ResetToStart();
         foreach (RainSystem r in FindObjectsOfType<RainSystem>(true)) r.ResetToStart();
         foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.ResetToStart();
         SetFlood(false);
@@ -142,6 +145,9 @@ public class DisasterMenu : MonoBehaviour
         foreach (FloodController f in FindObjectsOfType<FloodController>(true)) f.enabled = on;
         foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.enabled = on;
         foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.enabled = on;
+        foreach (FloodDebris d in FindObjectsOfType<FloodDebris>(true)) d.enabled = on;
+        foreach (BreakableHouse b in FindObjectsOfType<BreakableHouse>(true)) b.enabled = on;
+        foreach (FloodPeople p in FindObjectsOfType<FloodPeople>(true)) p.enabled = on;
         foreach (FloodWarning w in FindObjectsOfType<FloodWarning>(true)) w.enabled = on;   // off = siren silent
     }
 
@@ -193,7 +199,7 @@ public class DisasterMenu : MonoBehaviour
     void OnGUI()
     {
         if (loading || SceneLoader.Busy) return;     // SceneLoader draws the progress bar
-        float width = HudStyle.Begin();
+        float width = menuOpen ? HudStyle.Begin() : HudStyle.BeginPanel();
         if (menuOpen) DrawMenu(width);
         else DrawControls(width);
     }
@@ -249,7 +255,7 @@ public class DisasterMenu : MonoBehaviour
 
     void DrawControls(float width)
     {
-        Rect back = new Rect(width - 136, 664, 120, 40);
+        Rect back = new Rect(width - 136, HudStyle.Height - 56, 120, 40);
         HudStyle.Box(back, HudStyle.Panel, 5);
         HudStyle.Button(back, "Back  (Esc)", Hover(4, back, mouseFree), HudStyle.Accent);
         if (GUI.Button(back, GUIContent.none, GUIStyle.none)) { BackToMenu(); return; }

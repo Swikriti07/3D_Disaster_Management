@@ -38,6 +38,7 @@ public class BusController : MonoBehaviour
 
     [Header("Traffic")]
     public float stopGap = 2.5f;                   // free space kept to whatever is in front
+    public bool keepOffObstacles = false;          // looks for fences and stalls before moving over or parking
 
     [Header("Drawing")]
     public float drawDistance = 260f;
@@ -489,6 +490,12 @@ public class BusController : MonoBehaviour
     float ParkingCost(Vector3 p, Vector3 dir)
     {
         float cost = SafeZone.DangerForVehicle(p);
+        if (keepOffObstacles && dir != Vector3.zero)
+        {
+            Vector3 half = new Vector3(halfWidth + 0.4f, 0.4f, halfLength + 0.5f);
+            foreach (Collider c in Physics.OverlapBox(p + Vector3.up * 1f, half, Quaternion.LookRotation(dir), ~0, QueryTriggerInteraction.Ignore))
+                if (IsObstacle(c, 0f)) { cost += 60f; break; }   // also small things on a stall
+        }
         foreach (CrossingZone c in CrossingZone.All)        // not on a zebra crossing
             if (Flat(c.transform.position - p).magnitude < halfLength + 6f) cost += 60f;
         foreach (BusController v in AllVehicles)
@@ -605,6 +612,33 @@ public class BusController : MonoBehaviour
 
         // a vehicle that already keeps left has less road left on that side
         wantedSidestep = Mathf.Clamp(wish, -MaxSidestep, laneOffset > 0f ? Mathf.Max(0.3f, 1.9f - laneOffset) : loop ? 0.5f : MaxSidestep);
+        if (keepOffObstacles) wantedSidestep = FreeSidestep(wantedSidestep);
+    }
+
+    // How far it can really move over before it would touch a fence, a wall or a stall
+    float FreeSidestep(float wish)
+    {
+        if (Mathf.Abs(wish) < 0.05f) return wish;
+        float sign = Mathf.Sign(wish), free = Mathf.Abs(wish);
+        for (float d = -halfLength; d < halfLength + 14f; d += 1.5f)
+        {
+            Vector3 dir, p = PointAhead(Mathf.Max(0f, d), out dir);
+            if (d < 0f) p += dir * d;
+            p.y = transform.position.y + wheels.Bottom + 0.6f;
+            Vector3 side = new Vector3(-dir.z, 0f, dir.x) * sign;
+            int n = Physics.SphereCastNonAlloc(p, 0.3f, side, groundHits, free + halfWidth + 0.3f, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+                if (IsObstacle(groundHits[i].collider))
+                    free = Mathf.Min(free, Mathf.Max(0f, groundHits[i].distance - halfWidth));
+        }
+        return sign * free;
+    }
+
+    // Things that stand still. Vehicles and people are looked after elsewhere.
+    static bool IsObstacle(Collider c, float lowest = 0.4f)
+    {
+        return !(c is TerrainCollider) && !(c is CharacterController) && !c.attachedRigidbody
+            && c.bounds.size.y > lowest && !c.GetComponentInParent<SmartNPC>() && !c.GetComponentInParent<BusController>();
     }
 
     // Something lies between points a and b. Returns true if this vehicle has to slow down for it.

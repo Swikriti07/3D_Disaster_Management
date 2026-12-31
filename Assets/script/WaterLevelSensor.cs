@@ -70,7 +70,7 @@ public class WaterLevelSensor : MonoBehaviour
     void OnGUI()
     {
         if (flood == null || Event.current.type != EventType.Repaint) return;
-        HudStyle.Begin();
+        HudStyle.BeginPanel();
 
         Color colour = state == SensorState.Danger ? HudStyle.Danger
                      : state == SensorState.Warning ? HudStyle.Warning : HudStyle.Safe;
@@ -90,7 +90,9 @@ public class WaterLevelSensor : MonoBehaviour
         HudStyle.Label(new Rect(X + W - 104, Y + 10, 90, 22), status, 13, new Color(0.05f, 0.06f, 0.08f), TextAnchor.MiddleCenter, true);
 
         HudStyle.Label(new Rect(X + 18, Y + 32, 150, 36), "+" + levelReading.ToString("F2") + " m", 27, HudStyle.Text, TextAnchor.MiddleLeft, true);
-        string rainText = rain == null || !rain.isRaining ? "No rain" : "Raining";
+        string rainText = rain == null || !rain.isRaining ? "No rain"
+                        : rain.intensity <= rain.lightRain ? "Light rain"
+                        : rain.intensity < rain.floodThreshold ? "Moderate rain" : "Heavy rain";
         HudStyle.Label(new Rect(X + W - 134, Y + 40, 120, 22), rainText, 14, HudStyle.Soft, TextAnchor.MiddleRight);
 
         // the bar runs to the highest flood, with marks where Warning and Danger begin

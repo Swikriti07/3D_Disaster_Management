@@ -12,16 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4e7f107eecfb54f9d437eba22093a1, type: 3}
   m_Name: VillageScene_5
   m_EditorClassIdentifier: 
-  parts: 33
+  parts: 34
   assets:
+  - {fileID: 2800000, guid: 380b04d9a2f3007438f6937306ba8158, type: 3}
+  - {fileID: 2800000, guid: 94db8a6f822aa8245ae0a58f78870c2c, type: 3}
+  - {fileID: 2800000, guid: 13a3162fb7a76b241be49f1756129239, type: 3}
+  - {fileID: 2800000, guid: e5e8c327df51a9d4f90c9c4feba738cf, type: 3}
+  - {fileID: 2800000, guid: 01ac228eec7ceda4ba0395dea3410cef, type: 3}
+  - {fileID: 2800000, guid: 2f1e681c00689bf429eece67c03d8635, type: 3}
+  - {fileID: 2800000, guid: 5b92c84bc0de36e4aae4b22d552d92b3, type: 3}
   - {fileID: 2800000, guid: e747156af27135846837e8852900ed56, type: 3}
-  - {fileID: 2800000, guid: a3d9e13b4dee92740878a1675d480442, type: 3}
-  - {fileID: 2800000, guid: 34b9242c5e511144b823710476151f27, type: 3}
-  - {fileID: 2800000, guid: 96e2c4a9013169e4f95b8a82c4690132, type: 3}
-  - {fileID: 2800000, guid: 1505f88752c96b943896f32982a5c39a, type: 3}
-  - {fileID: 2800000, guid: b5bc4083d85e21c43b49fe8cb7722c30, type: 3}
-  - {fileID: 2800000, guid: a5fbcf512e323074384f3d7eb1b798f5, type: 3}
-  - {fileID: 2800000, guid: d1a697a303d76cd4cb4eca86a30400ee, type: 3}
-  - {fileID: 2800000, guid: eac5affca4934ec49ab2b984d38cefa0, type: 3}
-  - {fileID: 2800000, guid: cb1e54301c64eed43b37ee1a0f972029, type: 3}
-  - {fileID: 2800000, guid: 57f5a5157c64d05468e467a0ea09cda9, type: 3}
+  - {fileID: 2800000, guid: bb2d1b90c5a245b4892b7f1a5065f239, type: 3}
+  - {fileID: 2800000, guid: 26f36d42368783849a98440d9560272b, type: 3}
+  - {fileID: 2800000, guid: d512da52e0368ae4b878e5f36c17ceed, type: 3}
+  - {fileID: 2800000, guid: 3a25842b279d606418b7b55ca974fc1e, type: 3}
+  - {fileID: 2800000, guid: 211110b515b036a4aa56e704190289fa, type: 3}
+  - {fileID: 2800000, guid: 809f2512a6b0062439806f743fe20667, type: 3}
+  - {fileID: 2800000, guid: 01117fc70a3880a45897e1c6d5cf6978, type: 3}
+  - {fileID: 2800000, guid: 6553b681ac305bb449e2448b3e499ea1, type: 3}

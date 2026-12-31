@@ -5,7 +5,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class SmartNPC : MonoBehaviour
 {
-    public enum State { Normal, Emergency, Safe }
+    public enum State { Normal, Emergency, Safe, Swept }
 
     // Points NPCs stop at, by the start of the name: "Door" = go inside (hidden),
     // "Home", "Work", "Shop", "Park", "Stop" = stay there for a while
@@ -44,7 +44,10 @@ public class SmartNPC : MonoBehaviour
     bool travelling, waiting, hasTalking;
     Transform currentPoint;
     readonly HashSet<Transform> warned = new HashSet<Transform>();
-    SmartNPC partner;
+    List<SmartNPC> circle;              // the two or three people talking together
+    const int MostInCircle = 3;
+    bool gathering, stayLong;
+    float nextIdleLook;
 
     static readonly int SpeedId = Animator.StringToHash("Speed");
     static readonly int MotionSpeedId = Animator.StringToHash("MotionSpeed");
@@ -69,7 +72,65 @@ public class SmartNPC : MonoBehaviour
     Transform shelterStart;
 
     void OnEnable() { all.Add(this); }
-    void OnDisable() { all.Remove(this); }
+    void OnDisable() { all.Remove(this); LeaveCircle(); }
+
+    // ---------- Talking in groups of two or three ----------
+    public bool Talking { get { return circle != null && circle.Count > 1; } }
+    public int CircleSize { get { return Talking ? circle.Count : 0; } }
+
+    bool HasRoom { get { return circle == null || circle.Count < MostInCircle; } }
+
+    void JoinCircle(SmartNPC other)
+    {
+        LeaveCircle();
+        if (other.circle == null) other.circle = new List<SmartNPC> { other };
+        other.circle.Add(this);
+        circle = other.circle;
+    }
+
+    void LeaveCircle()
+    {
+        gathering = false;
+        if (circle == null) return;
+        circle.Remove(this);
+        if (circle.Count == 1) { circle[0].gathering = false; circle[0].circle = null; }
+        circle = null;
+    }
+
+    Vector3 Others()
+    {
+        Vector3 sum = Vector3.zero;
+        foreach (SmartNPC n in circle) if (n != this) sum += n.transform.position;
+        return sum / (circle.Count - 1);
+    }
+
+    // Walks up to the others, then stands facing them
+    void StandTogether()
+    {
+        Vector3 middle = Others();
+        float gap = Vector3.Distance(middle, transform.position);
+        if (gathering)
+        {
+            if (gap > 1.7f && !agent.pathPending && agent.hasPath) return;
+            if (agent.pathPending) return;
+            gathering = false;
+            agent.ResetPath();
+        }
+        else if (gap > 2.4f && state == State.Normal && circle[0] != this) { gathering = agent.SetDestination(middle); return; }
+        Face(middle);
+    }
+
+    // ---------- Where to walk ----------
+    // Roads first, then dry ground. The river itself is not on the walking map,
+    // and in a flood they do not go over the low ground beside it either.
+    public void PreferDryGround(bool flood)
+    {
+        int road = NavMesh.GetAreaFromName("Road"), low = NavMesh.GetAreaFromName("Low ground");
+        if (road < 0 || low < 0) return;
+        agent.SetAreaCost(0, 2.5f);
+        agent.SetAreaCost(road, 1f);
+        agent.SetAreaCost(low, flood ? 6f : 2.5f);
+    }
 
     void Start()
     {
@@ -82,6 +143,7 @@ public class SmartNPC : MonoBehaviour
         agent.angularSpeed = Mathf.Max(agent.angularSpeed, 240f);   // turn without wide curves
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.MedQualityObstacleAvoidance;
         agent.autoTraverseOffMeshLink = false;   // GoThroughDoor does it at a natural speed
+        PreferDryGround(false);
 
         // spread the slow checks so the NPCs don't all do them in the same frame
         nextVehicleCheck = Time.time + Random.value * 0.2f;
@@ -133,7 +195,7 @@ public class SmartNPC : MonoBehaviour
             // the 0.15 blends idle, walk and run instead of switching suddenly
             anim.SetFloat(SpeedId, slowWalk ? 2f : (v <= 0.1f ? 0f : v), 0.15f, Time.deltaTime);
             anim.SetFloat(MotionSpeedId, slowWalk ? Mathf.Max(0.5f, v / 2f) : 1f, 0.1f, Time.deltaTime);
-            if (hasTalking) anim.SetBool(TalkingId, partner != null);
+            if (hasTalking) anim.SetBool(TalkingId, Talking);
         }
     }
 
@@ -245,6 +307,7 @@ public class SmartNPC : MonoBehaviour
     public void StartEmergency()
     {
         if (state != State.Normal) return;
+        stayLong = false;
         StopActivity();
         agent.stoppingDistance = 0;
         agent.autoBraking = true;
@@ -255,10 +318,52 @@ public class SmartNPC : MonoBehaviour
         state = State.Emergency;
     }
 
+    // One of their own daily places that is near, and that the test says yes to. FloodPeople uses it.
+    public Transform DailyPlace(System.Predicate<Vector3> test, float farthest)
+    {
+        NavMeshPath path = new NavMeshPath();
+        foreach (Transform p in dailyPoints)
+        {
+            if (!p || !test(p.position) || !NavMesh.SamplePosition(p.position, out NavMeshHit hit, 3f, NavMesh.AllAreas) ||
+                !agent.CalculatePath(hit.position, path) || path.status != NavMeshPathStatus.PathComplete) continue;
+            float way = 0;
+            for (int i = 1; i < path.corners.Length; i++) way += Vector3.Distance(path.corners[i - 1], path.corners[i]);
+            if (way < farthest) return p;
+        }
+        return null;
+    }
+
+    // Goes there now and stays a while
+    public void Visit(Transform p)
+    {
+        if (state != State.Normal || !NavMesh.SamplePosition(p.position, out NavMeshHit hit, 3f, NavMesh.AllAreas)) return;
+        currentPoint = null;
+        StopActivity();
+        currentPoint = p;
+        stayLong = true;
+        nextTalk = Time.time + 60f;
+        agent.autoBraking = true;
+        travelling = agent.SetDestination(hit.position);
+    }
+
+    public Vector3 Home { get { return home; } }
+
+    // The flood took this person: FloodPeople moves them from now on
+    public void Swept()
+    {
+        stayLong = false;
+        CancelInvoke();
+        currentPoint = null;
+        StopActivity();
+        zone = null;
+        state = State.Swept;
+    }
+
     // Back to the menu: home again, as if nothing had happened
     public void ResetToStart()
     {
         if (!agent) return;
+        stayLong = false;
         CancelInvoke();
         currentPoint = null;
         StopActivity();
@@ -317,26 +422,26 @@ public class SmartNPC : MonoBehaviour
     // Safe people stand and now and then talk to somebody next to them
     void WaitInSafety()
     {
-        if (partner)
+        if (Talking)
         {
-            Face(partner.transform.position);
+            StandTogether();
             if (Time.time > nextSafeTalk)
-            {
-                partner.partner = null;
-                partner = null;
-                nextSafeTalk = Time.time + Random.Range(5f, 15f);
-            }
+                foreach (SmartNPC n in circle.ToArray())
+                {
+                    n.nextSafeTalk = Time.time + Random.Range(5f, 15f);
+                    n.LeaveCircle();
+                }
             return;
         }
         if (Time.time < nextSafeTalk) return;
         nextSafeTalk = Time.time + Random.Range(5f, 15f);
         foreach (SmartNPC other in all)
-            if (other != this && other.state == State.Safe && !other.partner &&
+            if (other != this && other.state == State.Safe && other.HasRoom &&
                 (other.transform.position - transform.position).sqrMagnitude < 9f)
             {
-                partner = other;
-                other.partner = this;
-                nextSafeTalk = other.nextSafeTalk = Time.time + Random.Range(4f, 8f);
+                JoinCircle(other);
+                float until = Time.time + Random.Range(5f, 10f);
+                foreach (SmartNPC n in circle) n.nextSafeTalk = until;
                 return;
             }
     }
@@ -421,7 +526,8 @@ public class SmartNPC : MonoBehaviour
 
         if (waiting)
         {
-            if (partner) Face(partner.transform.position);
+            if (Talking) StandTogether();
+            else if (JoinIdlePeople()) { }
             else if (currentPoint && IsPlace(currentPoint.name))
                 Face(transform.position + currentPoint.forward);
             waitTimer -= Time.deltaTime;
@@ -431,7 +537,7 @@ public class SmartNPC : MonoBehaviour
 
         if (TryToTalk()) return;
         if (!Arrived() || Time.time < nextRoute) return;
-        if (travelling && IsStopPoint()) StartActivity();
+        if (travelling && (stayLong || IsStopPoint())) StartActivity();
         else GoSomewhere();
     }
 
@@ -444,14 +550,17 @@ public class SmartNPC : MonoBehaviour
 
         foreach (SmartNPC other in all)
         {
-            if (other == this || other.state != State.Normal || other.waiting || !other.travelling ||
-                other.vehicleAhead || other.agent.isOnOffMeshLink || Time.time < other.nextTalk) continue;
+            if (other == this || other.state != State.Normal || other.vehicleAhead || other.agent.isOnOffMeshLink) continue;
+            // somebody else on the way, or two people already talking
+            bool joining = other.Talking && other.HasRoom && other.waiting && other.waitTimer > 3f;
+            if (!joining && (other.waiting || !other.travelling || Time.time < other.nextTalk)) continue;
             if ((other.transform.position - transform.position).sqrMagnitude > talkDistance * talkDistance) continue;
             if (WallBetween(other)) continue;
 
-            float time = Random.Range(minWait, maxWait) + 2f;
-            BeginTalk(other, time);
-            other.BeginTalk(this, time);
+            float time = joining ? other.waitTimer : Random.Range(minWait, maxWait) + 4f;
+            if (!joining) other.BeginTalk(time);
+            BeginTalk(time);
+            JoinCircle(other);
             return true;
         }
         return false;
@@ -466,9 +575,8 @@ public class SmartNPC : MonoBehaviour
                && !hit.transform.IsChildOf(other.transform);
     }
 
-    void BeginTalk(SmartNPC other, float time)
+    void BeginTalk(float time)
     {
-        partner = other;
         resumeRoute = true;
         waiting = true;
         travelling = false;
@@ -540,20 +648,31 @@ public class SmartNPC : MonoBehaviour
     {
         travelling = false;
         waiting = true;
-        waitTimer = ActivityTime();
+        waitTimer = stayLong ? 120f : ActivityTime();
+        stayLong = false;
         agent.ResetPath();
 
         if (currentPoint && currentPoint.name.StartsWith("Door")) { Show(false); return; }
 
+        JoinIdlePeople();
+    }
+
+    // People with nothing to do walk up to others nearby and talk
+    bool JoinIdlePeople()
+    {
+        if (Time.time < nextIdleLook || !Visible()) return false;
+        nextIdleLook = Time.time + Random.Range(1.5f, 2.5f);
         foreach (SmartNPC other in all)
-            if (other != this && other.waiting && !other.partner && other.Visible() && !WallBetween(other) &&
-                Vector3.Distance(transform.position, other.transform.position) < 4f)
-            {
-                partner = other;
-                other.partner = this;
-                other.waitTimer = waitTimer;
-                break;
-            }
+        {
+            if (other == this || !other.waiting || other.state != State.Normal || !other.HasRoom || !other.Visible() ||
+                (other.transform.position - transform.position).sqrMagnitude > 100f || WallBetween(other)) continue;
+            JoinCircle(other);
+            // they stay together for a while
+            float time = Mathf.Max(Random.Range(10f, 18f), Mathf.Min(25f, other.waitTimer));
+            foreach (SmartNPC n in circle) n.waitTimer = Mathf.Max(n.waitTimer, time);
+            return true;
+        }
+        return false;
     }
 
     void StopActivity()
@@ -562,8 +681,7 @@ public class SmartNPC : MonoBehaviour
         travelling = false;
         bool resume = resumeRoute && currentPoint;
         resumeRoute = false;
-        if (partner) partner.partner = null;
-        partner = null;
+        LeaveCircle();
         Show(true);
 
         // after a talk, carry on to the point it was walking to

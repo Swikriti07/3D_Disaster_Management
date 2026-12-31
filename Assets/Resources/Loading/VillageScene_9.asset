@@ -12,13 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b4e7f107eecfb54f9d437eba22093a1, type: 3}
   m_Name: VillageScene_9
   m_EditorClassIdentifier: 
-  parts: 33
+  parts: 34
   assets:
-  - {fileID: 2800000, guid: 7f4c558acb287fb4dbd0af8d659f723b, type: 3}
-  - {fileID: 2800000, guid: 3500f0825c5275a458cf95a43a4c6459, type: 3}
-  - {fileID: 2800000, guid: 211110b515b036a4aa56e704190289fa, type: 3}
-  - {fileID: 2800000, guid: c6e65b3d4412fcd4ba2814bbde4d0ab1, type: 3}
-  - {fileID: 2800000, guid: f995e95a181d6244bad42305c7b216f6, type: 3}
-  - {fileID: 2800000, guid: a6b5f805096bdf34e81f964018da9bc8, type: 3}
-  - {fileID: 2800000, guid: b181256399d753540af3d9b5441d320f, type: 3}
-  - {fileID: 2800000, guid: 05ae91b1c6490ab4ba400bc4c0d133f2, type: 3}
+  - {fileID: 2800000, guid: 6940f864b4873de469aaa76d3ec86491, type: 3}
+  - {fileID: 2800000, guid: 68d87e2456ef7d446970c413ba1ad81c, type: 3}
+  - {fileID: 2800000, guid: 8fa5eec2fe66e3844b08c35becf0b1bd, type: 3}
+  - {fileID: 2800000, guid: 60f10f47a3954924db1bc32a155666c0, type: 3}
+  - {fileID: 2800000, guid: bf8162ab40cfad34cac743bdc2939f99, type: 3}
+  - {fileID: 2800000, guid: 913316e9dd40f21459640f5c4a9da6dd, type: 3}
+  - {fileID: 2800000, guid: 8c02304d46c7bb64a9176fef074b31f2, type: 3}
+  - {fileID: 2800000, guid: 23eee014aebfbc4489a7381dc26efd66, type: 3}
+  - {fileID: 2800000, guid: d1b31dcfc52f15e4e877b179583e4caf, type: 3}
+  - {fileID: 2800000, guid: 332c7708bb62f264082633b403807762, type: 3}
+  - {fileID: 2800000, guid: f04f5fd15906774418048e8b576b7184, type: 3}
+  - {fileID: 2800000, guid: e20c1ca551f952c46866fa4b31ee3979, type: 3}
+  - {fileID: 2800000, guid: dd5ac84df4f8d384d81e033953a1f5f4, type: 3}
+  - {fileID: 2800000, guid: 104a45460231b8d4783e0bb2223be28c, type: 3}
+  - {fileID: 2800000, guid: b41d630ccc344454bb1f27587f9acd70, type: 3}
