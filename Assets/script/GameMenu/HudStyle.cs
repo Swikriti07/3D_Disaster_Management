@@ -53,7 +53,8 @@ public static class HudStyle
             label = new GUIStyle { richText = false };
         }
         label.font = strong ? bold : normal;
-        label.fontSize = Mathf.Max(1, Mathf.RoundToInt(size * scale));
+        int real = Mathf.Max(1, Mathf.RoundToInt(size * scale));
+        label.fontSize = Mathf.Max(real, Mathf.Min(13, real + 2));      // still readable in a small window
         label.alignment = place;
         label.wordWrap = wrap;
         label.normal.textColor = colour;

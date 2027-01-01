@@ -79,7 +79,8 @@ public class BusController : MonoBehaviour
     float startYaw;
     bool evacuating;
     Vector3 safePlace;                                      // where it will stand after the siren
-    bool hasSafePlace;
+    bool hasSafePlace, planned;                             // planned: PlanFlood has already chosen the place
+    int planIndex;
 
     public float Speed { get { return currentSpeed; } }
     public float SteerAngle { get { return steer; } }
@@ -136,7 +137,7 @@ public class BusController : MonoBehaviour
     public void ResetToStart()
     {
         CancelInvoke();
-        evacuating = hasSafePlace = false;
+        evacuating = hasSafePlace = planned = false;
         if (wheels == null) return;
         yaw = startYaw;
         transform.SetPositionAndRotation(startPosition, Quaternion.Euler(0f, yaw, 0f));
@@ -421,17 +422,93 @@ public class BusController : MonoBehaviour
     // Every vehicle drives on along its own road to a safe place and stays there
     public static void EvacuateAll(float longestDelay)
     {
-        foreach (BusController v in AllVehicles)
+        List<BusController> go = AllVehicles.FindAll(v => !v.evacuating && v.path.Count >= 2);
+        if (SafeZone.Current == Disaster.Flood) PlanFlood(go);
+        foreach (BusController v in go)
         {
-            if (v.evacuating || v.path.Count < 2) continue;
             v.evacuating = true;
             v.Invoke("DriveToSafety", Random.Range(0.2f, longestDelay));
         }
     }
 
+    class Stop { public int index; public Vector3 place, dir; public float left; }
+
+    // The flood: they stand one behind the other on the part of the road that is far from the water.
+    // The first of them goes on furthest, so nobody is stuck behind a parked one near the river.
+    static void PlanFlood(List<BusController> all)
+    {
+        while (all.Exists(v => !v.planned && v.route))
+        {
+            VehicleRoute road = all.Find(v => !v.planned && v.route).route;
+            List<KeyValuePair<BusController, List<Stop>>> queue = new List<KeyValuePair<BusController, List<Stop>>>();
+            foreach (BusController v in all)
+            {
+                if (v.route != road || v.planned) continue;
+                v.planned = true;
+                v.planIndex = -1;
+                List<Stop> stops = v.DryStops();
+                if (stops.Count > 0) queue.Add(new KeyValuePair<BusController, List<Stop>>(v, stops));
+            }
+            queue.Sort((a, b) => a.Value[0].left.CompareTo(b.Value[0].left));      // the one in front first
+            float taken = -1f;
+            BusController last = null;
+            for (int k = 0; k < queue.Count; k++)
+            {
+                BusController v = queue[k].Key;
+                List<Stop> stops = queue[k].Value;
+                // "left" is the way from a stop to the end of the dry part
+                float from = last ? taken + last.halfLength + v.halfLength + 6f : Mathf.Max(0f, stops[0].left - (queue.Count - 1) * 15f);
+                for (int i = stops.Count - 1; i >= 0; i--)
+                {
+                    if (stops[i].left < from || v.ParkingCost(stops[i].place, stops[i].dir) >= 55f) continue;
+                    v.planIndex = stops[i].index;
+                    v.safePlace = stops[i].place;
+                    v.hasSafePlace = true;
+                    taken = stops[i].left;
+                    last = v;
+                    break;
+                }
+            }
+        }
+    }
+
+    // Places on the first part of the road ahead that is far from the flood. Empty if water is in the way.
+    List<Stop> DryStops()
+    {
+        List<Stop> found = new List<Stop>();
+        if (parked) return found;
+        const float Step = 3f;
+        float next = currentSpeed * currentSpeed / (2f * gentleBraking) + currentSpeed * 1.5f + halfLength + 5f, driven = 0f;
+        int i = index;
+        Vector3 from = Vector3.Lerp(path[i], path[Next(i)], along);
+        List<float> at = new List<float>();
+        for (int k = 0; k < path.Count; k++)
+        {
+            if (!loop && i >= path.Count - 1) break;
+            Vector3 to = path[Next(i)];
+            float length = Flat(to - from).magnitude;
+            for (; next <= driven + length; next += Step)
+            {
+                Vector3 p = Vector3.Lerp(from, to, length > 0f ? (next - driven) / length : 0f);
+                bool far = SafeZone.FloodDistance(p) >= SafeZone.FarFromFlood;
+                if (!far && found.Count > 0) { k = path.Count; break; }
+                if (SafeZone.RoadUnderWater(p, next / Mathf.Max(1f, cruiseSpeed * 0.7f))) { k = path.Count; break; }
+                if (!far) continue;
+                found.Add(new Stop { index = i, place = p, dir = Flat(to - path[i]).normalized });
+                at.Add(next);
+            }
+            driven += length;
+            from = to;
+            i = Next(i);
+        }
+        for (int k = 0; k < found.Count; k++) found[k].left = at[at.Count - 1] - at[k];
+        return found;
+    }
+
     // Looks along the road ahead for the best place to stop, and ends the route there
     void DriveToSafety()
     {
+        if (planned && planIndex >= 0) { int to = planIndex; planIndex = -1; EndRouteAt(to, safePlace); return; }
         hasSafePlace = false;
         if (path.Count < 2) return;
         // at the end of its road: good enough to stay, otherwise it drives back first
@@ -446,6 +523,7 @@ public class BusController : MonoBehaviour
         const float Step = 3f, Furthest = 320f;
         float room = currentSpeed * currentSpeed / (2f * gentleBraking) + halfLength + 5f;
         int bestIndex = -1, i = index;
+        bool wet = false;
         Vector3 from = Vector3.Lerp(path[i], path[Next(i)], along), best = from;
         float driven = 0f, next = room, bestCost = Mathf.Infinity;
         for (int k = 0; k < path.Count && driven < Furthest; k++)
@@ -457,7 +535,9 @@ public class BusController : MonoBehaviour
             {
                 Vector3 p = Vector3.Lerp(from, to, length > 0f ? (next - driven) / length : 0f);
                 // a safe place nearby is better than a perfect one far away
-                float cost = next * 0.12f + ParkingCost(p, Flat(to - path[i]).normalized);
+                float cost = next * (SafeZone.Current == Disaster.Flood ? 0.05f : 0.12f) + ParkingCost(p, Flat(to - path[i]).normalized);
+                if (SafeZone.Current == Disaster.Flood && SafeZone.RoadUnderWater(p, next / Mathf.Max(1f, cruiseSpeed * 0.7f))) wet = true;
+                if (wet) cost += 500f;                       // not through deep water
                 if (cost < bestCost) { bestCost = cost; best = p; bestIndex = i; }
                 next += Step;
             }
@@ -466,9 +546,13 @@ public class BusController : MonoBehaviour
             i = Next(i);
         }
         if (bestIndex < 0) return;                          // the road ends here: Park() does the rest
+        EndRouteAt(bestIndex, best);
+    }
 
+    void EndRouteAt(int bestIndex, Vector3 best)
+    {
         List<Vector3> way = new List<Vector3>();
-        for (i = index; ; i = Next(i))
+        for (int i = index; ; i = Next(i))
         {
             way.Add(path[i]);
             if (i == bestIndex && way.Count > 0 && (i != index || Ahead(best))) break;

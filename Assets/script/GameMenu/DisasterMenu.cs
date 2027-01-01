@@ -68,6 +68,7 @@ public class DisasterMenu : MonoBehaviour
         bool alt = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
         if (alt != mouseFree) ShowMouse(alt);
         if (Input.GetKeyDown(KeyCode.H)) showHelp = !showHelp;
+        if (Input.GetKeyDown(KeyCode.Escape) && DamageReport.EndTour()) return;     // Esc ends the tour of the houses first
         if (Input.GetKeyDown(KeyCode.M) || Input.GetKeyDown(KeyCode.Escape)) BackToMenu();
     }
 
@@ -85,6 +86,7 @@ public class DisasterMenu : MonoBehaviour
     void BackToMenu()
     {
         if (loading) return;
+        DamageReport.EndTour(true);
         pending = "";
         if (!string.IsNullOrEmpty(menuScene)) { Load(menuScene); return; }
 
@@ -106,8 +108,10 @@ public class DisasterMenu : MonoBehaviour
         foreach (FloodHouse h in FindObjectsOfType<FloodHouse>(true)) h.ResetToStart();
         foreach (FloodDebris d in FindObjectsOfType<FloodDebris>(true)) d.ResetToStart();
         foreach (BreakableHouse b in FindObjectsOfType<BreakableHouse>(true)) b.ResetToStart();
+        foreach (FloodRescue r in FindObjectsOfType<FloodRescue>(true)) r.ResetToStart();
         foreach (FloodPeople p in FindObjectsOfType<FloodPeople>(true)) p.ResetToStart();
         foreach (RainSystem r in FindObjectsOfType<RainSystem>(true)) r.ResetToStart();
+        foreach (WetGround g in FindObjectsOfType<WetGround>(true)) g.ResetToStart();
         foreach (WaterLevelSensor s in FindObjectsOfType<WaterLevelSensor>(true)) s.ResetToStart();
         SetFlood(false);
         if (floodObjects) floodObjects.SetActive(false);
@@ -261,6 +265,8 @@ public class DisasterMenu : MonoBehaviour
         if (GUI.Button(back, GUIContent.none, GUIStyle.none)) { BackToMenu(); return; }
         if (!showHelp) return;
 
+        bool flood = chosen == "Flood";
+        string[] keys = flood ? floodKeys : this.keys, actions = flood ? floodActions : this.actions;
         const float W = 232, Row = 25;
         float x = width - W - 16, y = 16;
         HudStyle.Box(new Rect(x, y, W, 52 + keys.Length * Row), HudStyle.Panel, 8);
@@ -274,6 +280,8 @@ public class DisasterMenu : MonoBehaviour
     }
 
     readonly string[] keys = { "W A S D", "Shift", "Q", "H", "Hold Alt", "Esc or M" };
+    readonly string[] floodKeys = { "W A S D", "Shift", "Q", "G  /  I", "R", "1  2  3", "H", "Hold Alt", "Esc or M" };
+    readonly string[] floodActions = { "Move", "Run", "Siren", "Go / ignore a call", "Rescue / throw rope", "Reply", "Show or hide this", "Mouse: click a box", "Back to the menu" };
     readonly string[] actions = { "Move", "Run", "Siren", "Show or hide this", "Show the mouse", "Back to the menu" };
 
     void Quit()

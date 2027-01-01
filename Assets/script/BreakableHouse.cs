@@ -67,6 +67,38 @@ public class BreakableHouse : MonoBehaviour
     void OnEnable() { all.Add(this); }
     void OnDisable() { all.Remove(this); }
 
+    // ---------- For the tour of the damage report ----------
+    public static System.Collections.Generic.IEnumerable<BreakableHouse> All { get { return all; } }
+    public bool IsDamaged { get { return counts && (Level == 1 || Level == 2); } }
+    public bool IsDestroyed { get { return counts && Level == 3; } }
+    public Bounds Area { get { return area; } }
+    Bounds area;                                // of the undamaged house
+
+    // From the middle of the house to where it is broken; zero if it is broken all round
+    public Vector3 BrokenSide()
+    {
+        Vector3 sum = Vector3.zero;
+        int n = 0;
+        foreach (Piece p in pieces)
+            foreach (Chunk c in p.chunks)
+                if (c.loose) { sum += c.position - middle; n++; }
+        sum.y = 0;
+        return n > 0 && sum.magnitude / n > 0.8f ? sum / n : Vector3.zero;
+    }
+
+    // Everything of the house that can be seen now, with the broken parts that still lie near it
+    public void Visible(System.Collections.Generic.List<Renderer> list)
+    {
+        foreach (Renderer r in GetComponentsInChildren<Renderer>()) if (r.enabled) list.Add(r);
+        Bounds near = area;
+        near.Expand(6f);
+        foreach (Piece p in pieces)
+            foreach (Chunk c in p.chunks)
+                if (c.body && c.body.gameObject.activeInHierarchy)
+                    foreach (Renderer r in c.body.GetComponentsInChildren<Renderer>())
+                        if (r.enabled && near.Intersects(r.bounds) && !list.Contains(r)) list.Add(r);
+    }
+
     void SetUp()
     {
         ready = true;
@@ -81,10 +113,10 @@ public class BreakableHouse : MonoBehaviour
                 floor = Mathf.Min(floor, c.position.y);
             }
         }
-        Bounds all = new Bounds();
+        area = new Bounds();
         foreach (Renderer r in GetComponentsInChildren<Renderer>())
-            if (all.size == Vector3.zero) all = r.bounds; else all.Encapsulate(r.bounds);
-        middle = all.center;
+            if (area.size == Vector3.zero) area = r.bounds; else area.Encapsulate(r.bounds);
+        middle = area.center;
     }
 
     // The house stands again as before

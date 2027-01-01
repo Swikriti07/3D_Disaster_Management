@@ -56,8 +56,9 @@ public class SafeZone : MonoBehaviour
         return spots[nextSpot++ % spots.Count];
     }
 
-    // The nearest zone, by walking distance, that suits the current disaster
-    public static SafeZone FindNearest(NavMeshAgent agent, SafeZone except, out NavMeshPath bestPath)
+    // The nearest zone, by walking distance, that suits the current disaster.
+    // With "wet" a way through water counts as very long, so a dry one is taken if there is any.
+    public static SafeZone FindNearest(NavMeshAgent agent, SafeZone except, out NavMeshPath bestPath, System.Predicate<Vector3> wet = null)
     {
         Vector3 from = agent.transform.position;
         List<SafeZone> suitable = all.FindAll(z => z != except && (z.safeFor & Current) != 0);
@@ -76,7 +77,7 @@ public class SafeZone : MonoBehaviour
             if (!agent.CalculatePath(z.transform.position, path) ||
                 path.status != NavMeshPathStatus.PathComplete) continue;
 
-            float cost = Cost(path.corners);
+            float cost = Cost(path.corners, wet);
             if (cost >= bestCost) continue;
             bestCost = cost;
             best = z;
@@ -86,17 +87,29 @@ public class SafeZone : MonoBehaviour
         return best;
     }
 
+    // The nearest meeting place that stays dry in the highest flood, in a straight line
+    public static SafeZone NearestDry(Vector3 from)
+    {
+        SafeZone best = null;
+        foreach (SafeZone z in all)
+            if ((z.safeFor & Current) != 0 && !z.name.StartsWith("Hospital") && !OverWater(z.transform.position) &&
+                (!best || (z.transform.position - from).sqrMagnitude < (best.transform.position - from).sqrMagnitude)) best = z;
+        return best;
+    }
+
     // Length of the walk, counting dangerous parts as longer
-    static float Cost(Vector3[] corners)
+    static float Cost(Vector3[] corners, System.Predicate<Vector3> wet)
     {
         float cost = 0;
         for (int i = 1; i < corners.Length; i++)
         {
             float length = Vector3.Distance(corners[i - 1], corners[i]);
-            int pieces = Mathf.Max(1, Mathf.CeilToInt(length / 6f));
+            int pieces = Mathf.Max(1, Mathf.CeilToInt(length / (wet == null ? 6f : 2f)));
             for (int k = 0; k < pieces; k++)
-                cost += length / pieces *
-                        Danger(Vector3.Lerp(corners[i - 1], corners[i], (k + 0.5f) / pieces));
+            {
+                Vector3 p = Vector3.Lerp(corners[i - 1], corners[i], (k + 0.5f) / pieces);
+                cost += length / pieces * (wet != null && wet(p) ? 30f : Danger(p));
+            }
         }
         return cost;
     }
@@ -107,9 +120,8 @@ public class SafeZone : MonoBehaviour
         float danger = 0;
         if (Current == Disaster.Flood)
         {
-            if (OverWater(p)) return 60f;
-            for (int i = 0; i < 4; i++)
-                if (OverWater(p + Quaternion.Euler(0, i * 90, 0) * Vector3.forward * 8f)) danger += 8f;
+            if (OverWater(p)) return 90f;
+            danger = (FarFromFlood - FloodDistance(p)) * 1.2f;      // the further from the river, the better
         }
         else if (Current == Disaster.Landslide)
         {
@@ -137,6 +149,47 @@ public class SafeZone : MonoBehaviour
         foreach (SafeZone z in all)
             if ((z.safeFor & Current) != 0 && (z.transform.position - p).magnitude < z.radius + 3f) danger += 25f;
         return danger;
+    }
+
+    // ---------- For vehicles in the flood ----------
+    public const float FarFromFlood = 55f;
+
+    // Metres to the nearest place the highest flood covers; FarFromFlood if there is none so near
+    public static float FloodDistance(Vector3 p)
+    {
+        OverWater(p);                       // notices a change of scene
+        if (distanceScene != waterScene) { distances.Clear(); distanceScene = waterScene; }
+        // vehicles ask for the same places of the road again and again
+        Vector2Int cell = new Vector2Int(Mathf.RoundToInt(p.x / 2f), Mathf.RoundToInt(p.z / 2f));
+        float known;
+        if (distances.TryGetValue(cell, out known)) return known;
+        known = FarFromFlood;
+        for (float r = 0; r < FarFromFlood && known == FarFromFlood; r += 5f)
+            for (int i = 0, n = r == 0 ? 1 : 8 + (int)(r * 0.6f); i < n; i++)
+                if (OverWater(p + Quaternion.Euler(0, 360f * i / n, 0) * Vector3.forward * r)) { known = r; break; }
+        if (river && river.Ready) distances[cell] = known;
+        return known;
+    }
+    static readonly Dictionary<Vector2Int, float> distances = new Dictionary<Vector2Int, float>();
+    static int distanceScene;
+
+    // Will the road be under water by the time a vehicle gets there? "p" is on the road, so a bridge counts as dry.
+    public static bool RoadUnderWater(Vector3 p, float seconds)
+    {
+        OverWater(p);                       // finds the river of this scene
+        if (!river || !river.Ready || !river.flood) return false;
+        FloodController f = river.flood;
+        float level = river.normalLevel + Mathf.Min(f.maxRise, f.CurrentRise + f.riseSpeed * seconds), high, land;
+        return river.Sample(p, level, out high, out land) && high - Mathf.Max(land, p.y) > 0.25f;
+    }
+
+    // The safe place for this disaster that somebody is standing in
+    public static SafeZone At(Vector3 p)
+    {
+        foreach (SafeZone z in all)
+            if ((z.safeFor & Current) != 0 && Mathf.Abs(z.transform.position.y - p.y) < 5f &&
+                new Vector2(z.transform.position.x - p.x, z.transform.position.z - p.z).magnitude < z.radius) return z;
+        return null;
     }
 
     static readonly Collider[] around = new Collider[128];

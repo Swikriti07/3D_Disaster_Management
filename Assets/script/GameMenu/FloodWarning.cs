@@ -59,6 +59,7 @@ public class FloodWarning : MonoBehaviour
         sounded = true;
         siren.Play();
         Invoke(nameof(StopSiren), sirenSeconds);
+        FloodPeople.SirenSounded();
 
         foreach (SmartNPC npc in FindObjectsOfType<SmartNPC>())
         {
